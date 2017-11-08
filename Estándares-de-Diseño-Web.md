@@ -1,0 +1,50 @@
+
+**1. Modals (MOD):**
+* **1.1** Los modals de crear/editar que solo se cierren con la (X) y que se limpien los campos.
+* **1.2** Cuando los modals tienen iconos en la parte superior derecha el CERRAR va como botón en la parte inferior
+* **1.3** Los modals de confirmación no llevan título y el cerrar es una (X).
+* **1.4** Los modals de confirmación en sus mensajes deben referirse explícitamente a lo que afectan, en negrita y entre comillas simples. **_Ejm_:** ¿Deseas eliminar la actividad **‘Año nuevo 2018’**?
+* **1.5** Si hay un modal que es solo eliminar el botón va abajo y de color rojo .
+* **1.6** Si el eliminar es una acción alterna, va como ícono en la parte superior. (mdi-delete) ([Ver](https://drive.google.com/file/d/1QqNSJW3x2LF_ETyiFQhdn80fjlFUqB0J/view)).
+* **1.7** Los títulos en los modals: Solo el primer caracter es mayúscula. **_Ejm_:** Nueva actividad
+* **1.8** Nomenclatura de botones
+  * **1.8.1** Cuando es un modal de filtro el botón es ACEPTAR.
+  * **1.8.2** Cuando es un modal de edición el botón es GUARDAR.
+  * **1.8.3** Cuando es un modal de eliminar el botón es ELIMINAR y de color ROJO.
+  * **1.8.4** Cuando es un modal de confirmación el botón lleva el nombre de la acción.
+  * **1.8.5** Cuando es un modal de creación el botón es CREAR.
+
+**2. Fabs (FAB):**
+* 2.1 El label del Fab lleva la palabra 'Nuevo' si es para crear un nuevo registro.
+
+**3. Tablas (TAB):**
+* **3.1** Para mostrar una tabla con su Empty state y mensaje usar el siguiente sniplet.
+```javascript
+$('#tbAlerg').bootstrapTable({
+    emptyStateMsj : function () {
+        return 'A\u00fan no han registrado alergias.';
+    },
+    emptyImage : function () {
+	return 'empry_crear';//Es el nombre de la imagen en la carpeta public/general/img/smiledu_faces/
+    }
+});
+```
+**4. Misceláneo (MISC):**
+
+* 4.1 Usar estos caracteres en los .js
+```
+\u00e1 = á
+\u00e9 = é
+\u00ed = í
+\u00f3 = ó
+\u00fa = ú
+\u00c1 = Á
+\u00c9 = É
+\u00cd = Í
+\u00d3 = Ó
+\u00da = Ú
+\u00f1 = ñ
+\u00d1 = Ñ
+¿ = &#191;
+¡ = &#161;
+```
