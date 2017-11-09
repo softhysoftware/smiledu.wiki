@@ -16,6 +16,7 @@
 
 **2. Fabs (FAB):**
 * 2.1 El label del Fab lleva la palabra 'Nuevo' si es para crear un nuevo registro.
+* 2.2 Si el Fab es de 1 solo elemento, va en el Fab grande, si hay más de una opción, recién mostrar los miniFabs
 
 **3. Tablas (TAB):**
 * **3.1** Para mostrar una tabla con su Empty state y mensaje usar el siguiente sniplet.
