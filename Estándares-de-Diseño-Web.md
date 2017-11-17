@@ -13,6 +13,40 @@
   * **1.8.3** Cuando es un modal de eliminar el botón es ELIMINAR y de color ROJO.
   * **1.8.4** Cuando es un modal de confirmación el botón lleva el nombre de la acción.
   * **1.8.5** Cuando es un modal de creación el botón es CREAR.
+* **1.9** Modal de confirmación
+  * **1.9.1** No debe tener X para cerrar el modal.
+  * **1.9.2** Los únicos botones que deben tener son **CONFIRMAR** y **CANCELAR**.
+  * **1.9.3** La descripción de la acción va en el title con un span y clase ```.mdl-card__title-text```.
+  * **1.9.4** Los recuerda van en negrita y con dos puntos.
+  * **1.9.5** Los **recuerda** van dentro del supporting-text y con una etiqueta ```p```. Si no tiene un recuerda, dejar 
+              el supporting-text vacío.
+```html
+<div class="modal fade" id="modalEliminarNoticia" tabindex="-1" role="dialog" aria-labelledby="simpleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">                
+                    <div class="mdl-card" >
+                        <div class="mdl-card__title">
+                            <span class="mdl-card__title-text space-none" id="tituloDelete">&#191;Deseas eliminar la noticia?</span>
+                        </div>
+                        <div class="mdl-card__supporting-text">                 
+                            <p><strong>Recuerda:</strong> Podr&aacute;s restaurar la noticia desde la papelera</p>
+                        </div>
+                        <div class="mdl-card__actions">
+                        	<button id="botonAC" class="mdl-button mdl-js-button mdl-js-ripple-effect out" data-dismiss="modal">Cancelar</button>
+                            <button id="botonAC" class="mdl-button mdl-js-button mdl-js-ripple-effect out" onclick="desabilitarNoticia();">Confirmar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>     
+        </div>
+```
+* **1.10** Pace en los modas
+  * **1.10.1** Mantener ```Pace.restart();``` y ```Pace.track();``` solo en las funciones de los botones de los modal que 
+               hagan transacciones.
+  * **1.10.2** Para botones de los modal que hagan transacciones colocar esta linea encima del title.
+```
+<div class="mdl-progress mdl-js-progress mdl-progress__indeterminate loading-indeterminate_modal" style="display: none;"></div>
+```
 
 **2. Fabs (FAB):**
 * **2.1** El label del Fab lleva la palabra 'Nuevo' si es para crear un nuevo registro.
