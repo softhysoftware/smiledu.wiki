@@ -15,7 +15,7 @@
   * **1.8.5** Cuando es un modal de creación el botón es CREAR.
 * **1.9** Modal de confirmación
   * **1.9.1** No debe tener X para cerrar el modal.
-  * **1.9.2** Los únicos botones que deben tener son **CONFIRMAR** y **CANCELAR**.
+  * **1.9.2** Los únicos botones que deben tener son **CONFIRMAR** y **CANCELAR**. Ambos mantienen el mismo color del modulo.
   * **1.9.3** La descripción de la acción va en el title con un span y clase ```.mdl-card__title-text```.
   * **1.9.4** Los recuerda van en negrita y con dos puntos.
   * **1.9.5** Los **recuerda** van dentro del supporting-text y con una etiqueta ```p```. Si no tiene un recuerda, dejar 
