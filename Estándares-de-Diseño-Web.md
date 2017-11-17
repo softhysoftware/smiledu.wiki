@@ -25,6 +25,7 @@
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">                
                     <div class="mdl-card" >
+                        <div class="mdl-progress mdl-js-progress mdl-progress__indeterminate loading-indeterminate_modal" style="display: none;"></div>
                         <div class="mdl-card__title">
                             <span class="mdl-card__title-text space-none" id="tituloDelete">&#191;Deseas eliminar la noticia?</span>
                         </div>
