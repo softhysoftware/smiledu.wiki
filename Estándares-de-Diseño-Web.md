@@ -33,7 +33,7 @@
                             <p><strong>Recuerda:</strong> Podr&aacute;s restaurar la noticia desde la papelera</p>
                         </div>
                         <div class="mdl-card__actions">
-                        	<button class="mdl-button mdl-js-button mdl-js-ripple-effect out" data-dismiss="modal">Cancelar</button>
+                            <button class="mdl-button mdl-js-button mdl-js-ripple-effect out" data-dismiss="modal">Cancelar</button>
                             <button id="botonAC" class="mdl-button mdl-js-button mdl-js-ripple-effect out" onclick="desabilitarNoticia();">Confirmar</button>
                         </div>
                     </div>
