@@ -33,7 +33,7 @@
                             <p><strong>Recuerda:</strong> Podr&aacute;s restaurar la noticia desde la papelera</p>
                         </div>
                         <div class="mdl-card__actions">
-                        	<button id="botonAC" class="mdl-button mdl-js-button mdl-js-ripple-effect out" data-dismiss="modal">Cancelar</button>
+                        	<button class="mdl-button mdl-js-button mdl-js-ripple-effect out" data-dismiss="modal">Cancelar</button>
                             <button id="botonAC" class="mdl-button mdl-js-button mdl-js-ripple-effect out" onclick="desabilitarNoticia();">Confirmar</button>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
             </div>     
         </div>
 ```
-* **1.10** Pace en los modas
+* **1.10** Pace en los modal
   * **1.10.1** Mantener ```Pace.restart();``` y ```Pace.track();``` solo en las funciones de los botones de los modal que 
                hagan transacciones.
   * **1.10.2** Para botones de los modal que hagan transacciones colocar esta linea encima del title.
