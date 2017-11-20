@@ -1,4 +1,3 @@
-# Linux y Utilidades
 
 ## Comandos
 * Crear un usuario: `sudo adduser nombre-usuario`
