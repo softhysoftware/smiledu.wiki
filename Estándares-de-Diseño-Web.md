@@ -40,10 +40,10 @@
             </div>     
         </div>
 ```
-* **1.10** Pace en los modal
-  * **1.10.1** Mantener ```Pace.restart();``` y ```Pace.track();``` solo en las funciones de los botones de los modal que 
+* **1.9** Pace en los modal
+  * **1.9.1** Mantener ```Pace.restart();``` y ```Pace.track();``` solo en las funciones de los botones de los modal que 
                hagan transacciones.
-  * **1.10.2** Para botones de los modal que hagan transacciones colocar esta linea encima del title.
+  * **1.9.2** Para botones de los modal que hagan transacciones colocar esta linea encima del title.
 ```
 <div class="mdl-progress mdl-js-progress mdl-progress__indeterminate loading-indeterminate_modal" style="display: none;"></div>
 ```
