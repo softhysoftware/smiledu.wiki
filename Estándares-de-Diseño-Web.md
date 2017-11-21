@@ -1,24 +1,23 @@
 
 **1. Modals (MOD):**
 * **1.1** Los modals de crear/editar que solo se cierren con la (X) y que se limpien los campos.
-* **1.2** Cuando los modals tienen iconos en la parte superior derecha el CERRAR va como botón en la parte inferior
-* **1.3** Los modals de confirmación no llevan título y el cerrar es una (X).
-* **1.4** Los modals de confirmación en sus mensajes deben referirse explícitamente a lo que afectan, en negrita y entre comillas simples. **_Ejm_:** ¿Deseas eliminar la actividad **‘Año nuevo 2018’**?
-* **1.5** Si hay un modal que es solo eliminar el botón va abajo y de color rojo .
-* **1.6** Si el eliminar es una acción alterna, va como ícono en la parte superior. (mdi-delete) ([Ver](https://drive.google.com/file/d/1QqNSJW3x2LF_ETyiFQhdn80fjlFUqB0J/view)).
-* **1.7** Los títulos en los modals: Solo el primer caracter es mayúscula. **_Ejm_:** Nueva actividad
-* **1.8** Nomenclatura de botones
-  * **1.8.1** Cuando es un modal de filtro el botón es ACEPTAR.
-  * **1.8.2** Cuando es un modal de edición el botón es GUARDAR.
-  * **1.8.3** Cuando es un modal de eliminar el botón es ELIMINAR y de color ROJO.
-  * **1.8.4** Cuando es un modal de confirmación el botón lleva el nombre de la acción.
-  * **1.8.5** Cuando es un modal de creación el botón es CREAR.
-* **1.9** Modal de confirmación
-  * **1.9.1** No debe tener X para cerrar el modal.
-  * **1.9.2** Los únicos botones que deben tener son **CONFIRMAR** y **CANCELAR**. Ambos mantienen el mismo color del modulo.
-  * **1.9.3** La descripción de la acción va en el title con un span y clase ```.mdl-card__title-text```.
-  * **1.9.4** Los recuerda van en negrita y con dos puntos.
-  * **1.9.5** Los **recuerda** van dentro del supporting-text y con una etiqueta ```p```. Si no tiene un recuerda, dejar 
+* **1.2** Cuando los modals tienen iconos en la parte superior derecha el CERRAR va como botón en la parte inferior.
+* **1.3** Los modals de confirmación en sus mensajes deben referirse explícitamente a lo que afectan, en negrita y entre comillas simples. **_Ejm_:** ¿Deseas eliminar la actividad **‘Año nuevo 2018’**?
+* **1.4** Si hay un modal que es solo eliminar el botón va abajo y de color rojo .
+* **1.5** Si el eliminar es una acción alterna, va como ícono en la parte superior. (mdi-delete) ([Ver](https://drive.google.com/file/d/1QqNSJW3x2LF_ETyiFQhdn80fjlFUqB0J/view)).
+* **1.6** Los títulos en los modals: Solo el primer caracter es mayúscula. **_Ejm_:** Nueva actividad
+* **1.7** Nomenclatura de botones
+  * **1.7.1** Cuando es un modal de filtro el botón es ACEPTAR.
+  * **1.7.2** Cuando es un modal de edición el botón es GUARDAR.
+  * **1.7.3** Cuando es un modal de eliminar el botón es ELIMINAR y de color ROJO.
+  * **1.7.4** Cuando es un modal de confirmación el botón lleva el nombre de la acción.
+  * **1.7.5** Cuando es un modal de creación el botón es CREAR.
+* **1.8** Modal de confirmación
+  * **1.8.1** No debe tener X para cerrar el modal.
+  * **1.8.2** Los únicos botones que deben tener son **CONFIRMAR** y **CANCELAR**. Ambos mantienen el mismo color del modulo.
+  * **1.8.3** La descripción de la acción va en el title con un span y clase ```.mdl-card__title-text```.
+  * **1.8.4** Los recuerda van en negrita y con dos puntos.
+  * **1.8.5** Los **recuerda** van dentro del supporting-text y con una etiqueta ```p```. Si no tiene un recuerda, dejar 
               el supporting-text vacío.
 ```html
 <div class="modal fade" id="modalEliminarNoticia" tabindex="-1" role="dialog" aria-labelledby="simpleModalLabel" aria-hidden="true">
