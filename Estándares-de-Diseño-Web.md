@@ -64,11 +64,11 @@ $('#tbAlerg').bootstrapTable({
     }
 });
 ```
-* **3.2** En el mensaje del empty depende de la acción, esta acción sera el color del módulo si es una ayuda para crear sera: 
+* **3.2** En el mensaje del empty depende de la acción, esta acción sera el color del módulo si es una ayuda para crear: 
 ```html
  <p><a data-toggle="modal" data-target="#mdlCrearPrograma" style="color:<?php echo COLOR_BARRA_ANDROID_PLAN_INST;?>;cursor:pointer;">Crea</a> el primer programa.</p>
 ```
-Si una ayuda esa para filtrar seriá:
+Si una ayuda esa para filtrar:
 ```html
  <p>Primero debemos <a data-toggle="modal" data-target="#modalFiltrarCursos" style="color: <?php echo COLOR_BARRA_ANDROID_NOTAS?>; cursor: pointer;">filtrar</a> para</p>
 <p>visualizar los cursos y talleres.</p>  
