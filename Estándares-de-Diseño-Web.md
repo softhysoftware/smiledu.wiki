@@ -57,12 +57,21 @@
 ```javascript
 $('#tbAlerg').bootstrapTable({
     emptyStateMsj : function () {
-        return 'A\u00fan no han registrado alergias.';
+        return '<p>A\u00fan no han registrado alergias. Registra </p>';
     },
     emptyImage : function () {
 	return 'empry_crear';//Es el nombre de la imagen en la carpeta public/general/img/smiledu_faces/
     }
 });
+```
+* **3.2** En el mensaje del empty depende de la acción, esta acción sera el color del módulo si es una ayuda para crear sera: 
+```html
+ <a data-target="#mdlCrearPrograma" style="color:<?php echo COLOR_BARRA_ANDROID_PLAN_INST;?>;cursor:pointer;">Crea</a> el primer programa.
+```
+Si una ayuda esa para filtrar seriá:
+```html
+ <p>Primero debemos <a data-toggle="modal" data-target="#modalFiltrarCursos" style="color: <?php echo COLOR_BARRA_ANDROID_NOTAS?>; cursor: pointer;">filtrar</a> para</p>
+<p>visualizar los cursos y talleres.</p>  
 ```
 **4. Misceláneo (MISC):**
 
