@@ -9,7 +9,7 @@
 * **1.7** Nomenclatura de botones
   * **1.7.1** Cuando es un modal de filtro el botón es ACEPTAR.
   * **1.7.2** Cuando es un modal de edición el botón es GUARDAR.
-  * **1.7.3** Cuando es un modal de eliminar el botón es ELIMINAR y de color ROJO.
+  * **1.7.3** Cuando es un modal de eliminar el botón es ELIMINAR.
   * **1.7.4** Cuando es un modal de creación el botón es CREAR.
 * **1.8** Modal de confirmación
   * **1.8.1** No debe tener X para cerrar el modal.
