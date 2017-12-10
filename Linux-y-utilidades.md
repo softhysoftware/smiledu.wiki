@@ -3,3 +3,32 @@
 * Crear un usuario: `sudo adduser nombre-usuario`
 * Versión del kernel: `uname -a` ó `uname -mrs`
 * Monitoreo de sistema : `top`
+
+## GIT :
+### Configuración
+* Versionar un nuevo proyecto : `git init`
+* Asignar nombre: `git config --global user.name "nombre"`
+* Mostrar nombe asignado `git config --global user.name`
+* Asignar correo `git config --global user.email "example@email.com"`
+* Configurar colores para errores `git config --global color.ui true`
+* Ver todas nuestras configuraciones `git config --global --list`
+
+### Working
+* Poner en state : `git add text.php(nombre archivo) ó -A (todos los archivos que tienen cambios)`
+* Commit `git commit -m "Escribe un mensaje obliglatorio"`
+* Para ver los commit realizados: `git log`
+* Cuando se cambia un mensaje y se hace un commit forzado: `git push origin master(branch) -f`
+* Limpiar ventana `clear`
+
+### Branch
+* Crear branch : `git branch test(nombre del  branch)`
+* Eliminar branch : `git branch -D Text`
+* Movernos a un branch: `git checkout test`
+
+### Remote
+* conectar nuestro repositorio local al remoto: `git remote add origin (url repositirio)`
+* remover el repositorio remoto: `git remote remove origin`
+* Ver status del remote : `git remote -v`
+* subir los archivos repo remoto `git push origin master(branch)`
+* Para absorber una rama de otra Merge: `git merge test(branch)`
+* Listar branch actuales de remote: `git ls-remote --heads origin`
