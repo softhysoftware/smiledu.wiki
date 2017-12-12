@@ -4,7 +4,7 @@
 * Versión del kernel: `uname -a` ó `uname -mrs`
 * Monitoreo de sistema : `top`
 * Borrar archivo (aplicar sudo al inicio si es necesario): `rm -f rutadelarchivo`
-* Borrar carpeta (aplicar sudo al inicio si es necesario): `rm rutadelacarpeta`
+* Borrar carpeta (aplicar sudo al inicio si es necesario): `rm -r rutadelacarpeta`
 
 
 ## GIT :
