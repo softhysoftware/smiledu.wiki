@@ -5,7 +5,9 @@
 * Monitoreo de sistema : `top`
 * Borrar archivo (aplicar sudo al inicio si es necesario): `rm -f rutadelarchivo`
 * Borrar carpeta (aplicar sudo al inicio si es necesario): `rm -r rutadelacarpeta`
-
+* Listar elementos de un directorio: `ls`
+* Listar elementos con sus permisos: `ls -lah`
+* Mostrar en que carpeta estas `pwd`
 
 ## GIT :
 ### Configuración
