@@ -5,10 +5,10 @@
 * Monitoreo de sistema : `top`
 * Borrar archivo (aplicar sudo al inicio si es necesario): `rm -f rutadelarchivo`
 * Borrar carpeta (aplicar sudo al inicio si es necesario): `rm -r rutadelacarpeta`
-* Crear una carpeta `mkdir nombredelacarpeta`
+* Crear una carpeta: `mkdir nombredelacarpeta`
 * Listar elementos de un directorio: `ls`
 * Listar elementos con sus permisos: `ls -lah`
-* Mostrar en que carpeta estas `pwd`
+* Mostrar en que carpeta estas: `pwd`
 * Ir a la carpeta raiz: `cd /`
 
 ## GIT :
