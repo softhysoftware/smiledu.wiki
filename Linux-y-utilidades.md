@@ -9,6 +9,7 @@
 * Listar elementos de un directorio: `ls`
 * Listar elementos con sus permisos: `ls -lah`
 * Mostrar en que carpeta estas `pwd`
+* Ir a la carpeta raiz: `cd /`
 
 ## GIT :
 ### Configuración
