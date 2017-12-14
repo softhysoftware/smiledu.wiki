@@ -10,6 +10,8 @@
 * Listar elementos con sus permisos: `ls -lah`
 * Mostrar en que carpeta estas: `pwd`
 * Ir a la carpeta raiz: `cd /`
+* Obtener el PID según el puerto: `sudo netstat -lpn |grep :8080`
+* Matar un proceso según su PID: `kill numero_puerto`
 
 ## GIT :
 ### Configuración
