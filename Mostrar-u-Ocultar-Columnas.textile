@@ -1,0 +1,52 @@
+*Estructura del JSON para ocultar mostrar columnas
+TRUE las columnas que se mostraran
+FALSE las ocultas*
+ 
+<pre><code>columnas = [{ column : 'nombre_abvr',
+                   name   : 'Registrado por',
+                   enable : true},
+                 { column : 'fecha_registro',
+                   name   : 'Fecha de registro',
+                   enable : true},
+                 { column : 'cond_lab',
+                   name   : 'Condicion laboral',
+                   enable : true},
+                 { column : 'dia_ini',
+                   name   : 'Día inicio',
+                   enable : true},
+                 { column : 'dia_fin',
+                   name   : 'Día fin',
+                   enable : true},
+                 { column : 'mont_max',
+                   name   : 'Monto máximo',
+                   enable : true},
+                 { column : 'mont_min',
+                   name   : 'Monto mínimo',
+                   enable : true},
+                 { column : 'opt_antiguedad',
+                   name   : 'Antigüedad',
+                   enable : true}];</code></pre>
+
+*Componente que construye las opciones para mostrar u ocultar columnas.
+Input = JSON con las columnas de su tabla
+Output = devuelve el nuevo valor para modificar el displayColumns*
+
+ <pre><code>
+.flex-center-v.padding.top.gray
+    button(mat-icon-button, mat-button, (click)="backAdelanto()")
+        mat-icon arrow_back
+    h3.no-margin Historial
+    span.cs-spacer
+    cs-table-column([columnas]="columnas", (devolverColumnas)="updateColumns($event)")
+mat-table([dataSource] = "dataSource")
+    ng-container(matColumnDef="nombre_abvr")
+</code></pre>
+
+*Actualizar DisplayColumns*
+ 
+
+ <pre><code>
+updateColumns(elemento){
+        this.displayedColumns = elemento;
+    }
+</code></pre>
