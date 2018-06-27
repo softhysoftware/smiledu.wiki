@@ -86,7 +86,12 @@ miFuncionBackEnd:
 **Recordar:** Todas las funciones de todos los módulos se pondrán en serverless.yml, solo con fines para poder correrlo en local. Para que las funciones sean deployadas en **Amazon Web Services (AWS)** se deberán crear microservicios, es decir un index.js acompañador de su serverless.yml, ambos archivos pueden llegar a contener hasta 35 funciones y deberán ser ubicados en la raíz.
 
 **Ejemplo:** Para referenciar jerarquía se usan 2 espacios.
-Para nombrar su .yml usar serverless_<<modulo>>-<<submodulo>><<correlativo>>.yml
+Para nombrar su .yml usar
+
+```
+serverless_<<modulo>>-<<submodulo>><<correlativo>>.yml
+```
+
 En custom.customDomain.basePath pondrán el mismo nombre que su archivo 
 
 `<<modulo>>-<<submodulo>><<correlativo>>`
@@ -215,7 +220,7 @@ module.exports.handler = serverless(app, {
 
 
 
-_Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:_ 
+Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:
 
 `sls offline start`
 
