@@ -3,7 +3,7 @@
 
 `npm install serverless`
 
-Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\diego\AppData\Roaming\npm
+Esto les creará los archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\miusuario\AppData\Roaming\npm
 
 **2. Instalar serverless-http**
 
@@ -16,10 +16,10 @@ Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ru
 ## FrontEnd
 **1. Service.ts**
    * Importar la clase Globals
-         `import {Globals} from './globals';`
+         ```javascript import {Globals} from './globals';```
    * Instanciar la clase Globals
-         `private globals: Globals`
-   * Reemplazar `this.url` por `this.globals.__URL_BACKEND__`
+         ```javascript private globals: Globals```
+   * Reemplazar ```javascript this.url``` por ```javascript this.globals.__URL_BACKEND__```
 
 **2. Ejemplo de un service.ts**
 ```javascript
