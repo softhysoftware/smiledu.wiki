@@ -85,7 +85,47 @@ miFuncionBackEnd:
 ```
 **Recordar:** Todas las funciones de todos los módulos se pondrán en serverless.yml, solo con fines para poder correrlo en local. Para que las funciones sean deployadas en **Amazon Web Services (AWS)** se deberán crear microservicios, es decir un index.js acompañador de su serverless.yml, ambos archivos pueden llegar a contener hasta 35 funciones y deberán ser ubicados en la raíz.
 
-**3. index_modulo-micro.yml**
+**Ejemplo:** Para referenciar jerarquía se usan 2 espacios.
+Para nombrar su .yml usar serverless_<<modulo>>-<<submodulo>><<correlativo>>.yml
+En custom.customDomain.basePath pondrán el mismo nombre que su archivo (**<<modulo>>-<<submodulo>><<correlativo>>**)
+
+
+```javascript
+service: smiledu-backend-${self:custom.customDomain.basePath}
+
+provider:
+  name: aws
+  runtime: nodejs6.10
+  stage: test
+  region: us-east-1
+  environment:
+    BASE_PATH: ${self:custom.customDomain.basePath}
+
+plugins:
+  - serverless-offline
+  - serverless-domain-manager
+
+custom:
+  domains:
+    prod: api.smiledu.pe
+    test: api-test.smiledu.pe
+  customDomain:
+    domainName: ${self:custom.domains.${self:provider.stage}} # Change this to your domain.
+    basePath: 'rrhh-colab2' # This will be prefixed to all routes
+    stage: ${self:provider.stage}
+    createRoute53Record: true
+
+functions:
+# TALENTO HUMANO - COLABORADOR
+  getInfoMedica:
+    handler: index_${self:custom.customDomain.basePath}.handler
+    events:
+      - http: 'POST /api/rrhh/colaborador/getInfoMedica/'
+```
+
+***
+
+**3. index.js**
    Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js llevarán la siguiente nomenclatura.
 
 
@@ -95,7 +135,7 @@ index_<<modulo>>-<<submodulo>><<correlativo>>.js //Ejemplo: index_rrhh-colab1.js
 
 Deben tomar como plantilla el index.js y solo poner en `app.use()` los routes que quieran referenciar en su serverless.yml
 
-Ejemplo:
+**Ejemplo:**
 
 ```javascript
 'use strict'
@@ -170,6 +210,8 @@ module.exports.handler = serverless(app, {
 ```
 
 ***
+
+
 
 _Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:_ 
 
