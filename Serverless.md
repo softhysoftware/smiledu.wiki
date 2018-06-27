@@ -87,7 +87,9 @@ miFuncionBackEnd:
 
 **Ejemplo:** Para referenciar jerarquía se usan 2 espacios.
 Para nombrar su .yml usar serverless_<<modulo>>-<<submodulo>><<correlativo>>.yml
-En custom.customDomain.basePath pondrán el mismo nombre que su archivo (**<<modulo>>-<<submodulo>><<correlativo>>**)
+En custom.customDomain.basePath pondrán el mismo nombre que su archivo 
+
+`<<modulo>>-<<submodulo>><<correlativo>>`
 
 
 ```javascript
