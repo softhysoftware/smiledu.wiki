@@ -27,6 +27,46 @@ Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening 
          `private globals: Globals`
    * Reemplazar `this.url` por `this.globals.__URL_BACKEND__`
 
+**2. Ejemplo de un service.ts**
+    ```javascript
+    import { Injectable, Inject } from "@angular/core";
+import { Observable } from "rxjs";
+import { HeadersService } from "./core/headers.service";
+
+import { HttpClient, HttpParams } from "@angular/common/http";
+import {Globals} from './globals';
+
+@Injectable()
+export class AppService{
+    
+    public header:any;
+
+    constructor(
+        public _headersSrv: HeadersService,
+        public _httpClient: HttpClient,
+        private globals: Globals
+    ) {
+        this.header = this._headersSrv.buildService();
+    }
+
+    getTreePermissions(person, role, flg_clave, token) : Observable<any> {
+        let Params = new HttpParams();
+        Params = Params.append('id_persona', person);
+        Params = Params.append('id_rol'    , role);
+        Params = Params.append('flg_clave' , flg_clave);
+        Params = Params.append('token'     , token);
+        let pathMap = (this.globals.__URL_BACKEND__ != this.globals.__LOCAL_BACKEND__ ) ? '/base' : '/base';
+        return this._httpClient.get(`${this.globals.__URL_BACKEND__}${pathMap}/api/utils/utiles/getPermisosByUser`, { params: Params });
+    }
+
+    validateToken(obj) : Observable<any> {
+        let pathMap = (this.globals.__URL_BACKEND__ != this.globals.__LOCAL_BACKEND__ ) ? '/base' : '/base';
+        return this._httpClient.post(this.globals.__URL_BACKEND__+pathMap+'/api/general/validateToken', obj, this.header);
+    }
+}
+    ```
+
+
 ## BackEnd
 **1. Index.js**
 **2. Serverless.yml**
