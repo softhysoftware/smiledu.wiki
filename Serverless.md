@@ -16,7 +16,8 @@ Esto les creará los archivos sls, sls.cmd, serverless, serverless.cmd en esta r
 ## FrontEnd
 **1. Service.ts**
    * Importar la clase Globals
-         ```javascript import {Globals} from './globals';```
+         ```javascript 
+import {Globals} from './globals';```
    * Instanciar la clase Globals
          ```javascript private globals: Globals```
    * Reemplazar ```javascript this.url``` por ```javascript this.globals.__URL_BACKEND__```
