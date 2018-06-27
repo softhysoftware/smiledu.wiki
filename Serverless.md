@@ -89,7 +89,7 @@ miFuncionBackEnd:
    Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js llevarán la siguiente nomenclatura.
 
 ```
-index_**modulo**-**submodulo**+**correlativo**.js //Ejemplo: index_rrhh-colab1.js
+index_modulo-submodulo+correlativo.js //Ejemplo: index_rrhh-colab1.js
 ```
 
 ***
