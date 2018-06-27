@@ -9,11 +9,15 @@ Esto les creará los archivos sls, sls.cmd, serverless, serverless.cmd en esta r
 
 **2. Instalar serverless-http**
 
-`npm install --save express serverless-http`
+```
+npm install --save express serverless-http
+```
 
 **3. Instalar serverless-offline**
 
-`npm install --save-dev serverless-offline`
+```
+npm install --save-dev serverless-offline
+```
 
 ## FrontEnd
 **1. Service.ts**
