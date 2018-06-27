@@ -21,6 +21,10 @@ Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening 
 
 ## FrontEnd
 **1. Service.ts**
+   * Importar la clase Globals
+         `import {Globals} from './globals';`
+   * Instanciar la clase Globals
+         `private globals: Globals`
 
 ## BackEnd
 **1. Index.js**
