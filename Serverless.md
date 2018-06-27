@@ -72,8 +72,10 @@ export class AppService{
    * Cambiar _**newauthenticated.js**_ por _**authenticated.js**_
 
 **2. Serverless.yml**
+
    En este archivo van a poner todos las funciones que serán consumidas desde el front, si tienen una función que se usa dentro del back, no es necesario ponerla en el .yml
    El formato es el siguiente:
+
     ```
     miFuncionBackEnd:
     handler: index.handler
