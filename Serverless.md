@@ -66,7 +66,7 @@ export class AppService{
 ## BackEnd
 **1. Index.js**
 
-   * En servidor/ cambiar el archivo index.js por oldindex.js
+   * En servidor/ **cambiar** el archivo _index.js_ por _oldindex.js_
    * Cambiar newindex.js por index.js
    * En servidor/middlewares/ cambiar authenticated.js por oldauthenticated.js
    * Cambiar newauthenticated.js por authenticated.js
