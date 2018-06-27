@@ -96,7 +96,7 @@ En custom.customDomain.basePath pondrán el mismo nombre que su archivo
 `<<modulo>>-<<submodulo>><<correlativo>>`
 
 
-```javascript
+```yaml
 service: smiledu-backend-${self:custom.customDomain.basePath}
 
 provider:
