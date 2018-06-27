@@ -1,7 +1,7 @@
 ## Instalación
 **1. Instalar serverless.**
 
-```Shell
+```.cmd
 npm install serverless
 ```
 
