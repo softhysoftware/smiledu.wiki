@@ -13,12 +13,6 @@ Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ru
 
     `npm install --save-dev serverless-offline`
 
-_Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:_ 
-
-`sls offline start`
-
-Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening on http://localhost:3000
-
 ## FrontEnd
 **1. Service.ts**
    * Importar la clase Globals
@@ -55,11 +49,13 @@ export class AppService{
         Params = Params.append('id_rol'    , role);
         Params = Params.append('flg_clave' , flg_clave);
         Params = Params.append('token'     , token);
+        //Variable pathMap es temporal hasta que se termine de migrar todo a serverless
         let pathMap = (this.globals.__URL_BACKEND__ != this.globals.__LOCAL_BACKEND__ ) ? '/base' : '/base';
         return this._httpClient.get(`${this.globals.__URL_BACKEND__}${pathMap}/api/utils/utiles/getPermisosByUser`, { params: Params });
     }
 
     validateToken(obj) : Observable<any> {
+        //Variable pathMap es temporal hasta que se termine de migrar todo a serverless
         let pathMap = (this.globals.__URL_BACKEND__ != this.globals.__LOCAL_BACKEND__ ) ? '/base' : '/base';
         return this._httpClient.post(this.globals.__URL_BACKEND__+pathMap+'/api/general/validateToken', obj, this.header);
     }
@@ -69,5 +65,15 @@ export class AppService{
 
 ## BackEnd
 **1. Index.js**
+    
 **2. Serverless.yml**
 **3. index_modulo-micro.yml**
+
+
+***
+
+_Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:_ 
+
+`sls offline start`
+
+Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening on http://localhost:3000
