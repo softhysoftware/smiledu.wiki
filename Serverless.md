@@ -132,14 +132,14 @@ functions:
 ***
 
 **3. index.js**
-   Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js llevarán la siguiente nomenclatura.
+   Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml, como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js tendrán la siguiente nomenclatura.
 
 
 ```
 index_<<modulo>>-<<submodulo>><<correlativo>>.js //Ejemplo: index_rrhh-colab1.js
 ```
 
-Deben tomar como plantilla el index.js y solo poner en `app.use()` los routes que quieran referenciar en su serverless.yml
+Deben tomar como plantilla el index.js y solo poner en `app.use()` solo los routes que quieran referenciar en su serverless.yml
 
 **Ejemplo:**
 
@@ -226,3 +226,5 @@ Para probar que este funcionando todo ok, correr serverless offline con el sigui
 Deberían ver el siguiente mensaje en la consola: Serverless: 
 
 `Offline listening on http://localhost:3000`
+
+## Deploy (próximamente)
