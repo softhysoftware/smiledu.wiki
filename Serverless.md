@@ -114,19 +114,19 @@ var express    = require('express'),
     bodyParser = require('body-parser'),
     cors       = require('cors'),
     path       = require('path');
-let isOffline = process.env.IS_OFFLINE;
+let isOffline = process.env.IS_OFFLINE;//Para hacer logica si quieren diferencian local de remota
 
 app.use(cors())
    .use(bodyParser.urlencoded({ extended:false }))
    .use(bodyParser.json());
 
-var tesoreria_module   = require('./modulos/tesoreria/config/tesoreria_module'),
-    bsc_module         = require('./modulos/bsc/config/bsc_module'),
-    rrhh_module        = require('./modulos/rrhh/config/rrhh_module'),
-    matricula_module   = require('./modulos/matricula/config/matricula_module'),
-    plan_inst_module   = require('./modulos/plan_inst/config/plan_inst_module'),
-	r_utils            = require('./routes/r_utils'),
-	utils_module       = require('./modulos/utils/config/utils_module');
+var tesoreria_module = require('./modulos/tesoreria/config/tesoreria_module'),
+    bsc_module       = require('./modulos/bsc/config/bsc_module'),
+    rrhh_module      = require('./modulos/rrhh/config/rrhh_module'),
+    matricula_module = require('./modulos/matricula/config/matricula_module'),
+    plan_inst_module = require('./modulos/plan_inst/config/plan_inst_module'),
+    r_utils          = require('./routes/r_utils'),
+    utils_module     = require('./modulos/utils/config/utils_module');
 
 app.use(`/base/api/general`, r_utils)
    .use('/api/tesoreria'   , tesoreria_module)
@@ -136,9 +136,10 @@ app.use(`/base/api/general`, r_utils)
    .use('/api/matricula' , matricula_module)
    .use('/api/plan_inst' , plan_inst_module)
    .use('/base/api/utils', utils_module);
+
 module.exports.handler = serverless(app, {
     request: function(request, event, context) {
-		let origin = request.headers.origin;
+	let origin = request.headers.origin;
         if(!origin) {
             global.__DATABASE__ = global.__DB_LOCAL;
         } else {
@@ -163,7 +164,7 @@ module.exports.handler = serverless(app, {
           	process.env.HOST_BD    = event.stageVariables.HOST_BD;
           	process.env.PORT_BD    = event.stageVariables.PORT_BD;
         }
-	}
+    }
 })
 ```
 
