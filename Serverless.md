@@ -128,6 +128,7 @@ var tesoreria_module = require('./modulos/tesoreria/config/tesoreria_module'),
     r_utils          = require('./routes/r_utils'),
     utils_module     = require('./modulos/utils/config/utils_module');
 
+//Limitar a solo lo que pondran en su serverless.yml
 app.use(`/base/api/general`, r_utils)
    .use('/api/tesoreria'   , tesoreria_module)
    .use('/api/bsc'         , bsc_module)
