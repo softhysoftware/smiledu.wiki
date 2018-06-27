@@ -25,7 +25,7 @@ Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening 
          `import {Globals} from './globals';`
    * Instanciar la clase Globals
          `private globals: Globals`
-   * Reemplazar this.url por this.globals.__URL_BACKEND__
+   * Reemplazar `this.url` por `this.globals.__URL_BACKEND__`
 
 ## BackEnd
 **1. Index.js**
