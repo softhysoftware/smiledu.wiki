@@ -1,17 +1,17 @@
 ## Instalación
 **1. Instalar serverless.**
 
-    `npm install serverless`
+`npm install serverless`
 
 Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\diego\AppData\Roaming\npm
 
 **2. Instalar serverless-http**
 
-    `npm install --save express serverless-http`
+`npm install --save express serverless-http`
 
 **3. Instalar serverless-offline**
 
-    `npm install --save-dev serverless-offline`
+`npm install --save-dev serverless-offline`
 
 ## FrontEnd
 **1. Service.ts**
@@ -88,9 +88,9 @@ miFuncionBackEnd:
 **3. index_modulo-micro.yml**
    Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js llevarán la siguiente nomenclatura.
 
-```
-index_modulo-submodulo+correlativo.js //Ejemplo: index_rrhh-colab1.js
-```
+
+index_**modulo**-**submodulo****correlativo**.js //Ejemplo: index_rrhh-colab1.js
+
 
 ***
 
