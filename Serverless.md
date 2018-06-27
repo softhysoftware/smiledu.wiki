@@ -79,10 +79,11 @@ export class AppService{
 
 ```
 miFuncionBackEnd:
-handler: index.handler
-events:
-  - http: 'GET /ruta/en/express/miFuncionBackEnd/'
+  handler: index.handler
+  events:
+    - http: 'GET /ruta/en/express/miFuncionBackEnd/'
 ```
+**Recordar: ** Todas las funciones de todos los módulos se pondrán en serverless.yml, solo con fines para poder correrlo en local. Para que las funciones sean deployadas en **Amazon Web Services (AWS)** se deberán crear microservicios, es decir un index.js acompañador de su serverless.yml, ambos archivos pueden llegar a contener hasta 35 funciones y deberán ser ubicados en la raíz.
 
 **3. index_modulo-micro.yml**
 
