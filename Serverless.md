@@ -28,8 +28,8 @@ Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening 
    * Reemplazar `this.url` por `this.globals.__URL_BACKEND__`
 
 **2. Ejemplo de un service.ts**
-    ```javascript
-    import { Injectable, Inject } from "@angular/core";
+```javascript
+import { Injectable, Inject } from "@angular/core";
 import { Observable } from "rxjs";
 import { HeadersService } from "./core/headers.service";
 
@@ -64,7 +64,7 @@ export class AppService{
         return this._httpClient.post(this.globals.__URL_BACKEND__+pathMap+'/api/general/validateToken', obj, this.header);
     }
 }
-    ```
+```
 
 
 ## BackEnd
