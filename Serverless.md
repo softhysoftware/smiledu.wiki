@@ -65,7 +65,10 @@ export class AppService{
 
 ## BackEnd
 **1. Index.js**
-    
+    * En servidor/ cambiar el archivo index.js por oldindex.js
+    * Cambiar newindex.js por index.js
+    * En servidor/middlewares/ cambiar authenticated.js por oldauthenticated.js
+    * Cambiar newauthenticated.js por authenticated.js
 **2. Serverless.yml**
 **3. index_modulo-micro.yml**
 
@@ -76,4 +79,6 @@ _Para probar que este funcionando todo ok, correr serverless offline con el sigu
 
 `sls offline start`
 
-Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening on http://localhost:3000
+Deberían ver el siguiente mensaje en la consola: Serverless: 
+
+`Offline listening on http://localhost:3000`
