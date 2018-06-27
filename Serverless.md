@@ -1,7 +1,9 @@
 ## Instalación
 **1. Instalar serverless.**
 
-`npm install serverless`
+```bash
+npm install serverless
+```
 
 Esto les creará los archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\miusuario\AppData\Roaming\npm
 
