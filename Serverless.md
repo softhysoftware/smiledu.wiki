@@ -89,8 +89,83 @@ miFuncionBackEnd:
    Para crear un microservicio tienen que crear un archivo index.js y un serverless.yml como todos los microservicios estarán presentes en una misma carpeta (servidor/) tendremos un problema con los nombres de archivo, para esto los index.js llevarán la siguiente nomenclatura.
 
 
-index_**modulo**-**submodulo****correlativo**.js //Ejemplo: index_rrhh-colab1.js
+```
+index_<<modulo>>-<<submodulo>><<correlativo>>.js //Ejemplo: index_rrhh-colab1.js
+```
 
+Deben tomar como plantilla el index.js y solo poner en `app.use()` los routes que quieran referenciar en su serverless.yml
+
+Ejemplo:
+
+```javascript
+'use strict'
+
+const serverless = require('serverless-http');
+require('./config/constants');
+require('./middlewares/authenticated');
+require('./helpers/validacion_helper');
+require('./helpers/util_helper');
+
+global._encryptor = require('simple-encryptor')('secret_server_key');
+global.jwt        = require('jwt-simple');
+
+var express    = require('express'),
+    app        = express(),
+    bodyParser = require('body-parser'),
+    cors       = require('cors'),
+    path       = require('path');
+let isOffline = process.env.IS_OFFLINE;
+
+app.use(cors())
+   .use(bodyParser.urlencoded({ extended:false }))
+   .use(bodyParser.json());
+
+var tesoreria_module   = require('./modulos/tesoreria/config/tesoreria_module'),
+    bsc_module         = require('./modulos/bsc/config/bsc_module'),
+    rrhh_module        = require('./modulos/rrhh/config/rrhh_module'),
+    matricula_module   = require('./modulos/matricula/config/matricula_module'),
+    plan_inst_module   = require('./modulos/plan_inst/config/plan_inst_module'),
+	r_utils            = require('./routes/r_utils'),
+	utils_module       = require('./modulos/utils/config/utils_module');
+
+app.use(`/base/api/general`, r_utils)
+   .use('/api/tesoreria'   , tesoreria_module)
+   .use('/api/bsc'         , bsc_module)
+   .use('/rrhh-colab1/api/rrhh', rrhh_module)
+   .use('/rrhh-colab2/api/rrhh', rrhh_module)
+   .use('/api/matricula' , matricula_module)
+   .use('/api/plan_inst' , plan_inst_module)
+   .use('/base/api/utils', utils_module);
+module.exports.handler = serverless(app, {
+    request: function(request, event, context) {
+		let origin = request.headers.origin;
+        if(!origin) {
+            global.__DATABASE__ = global.__DB_LOCAL;
+        } else {
+            origin = origin.split('.')[0];
+            let char = '//';
+            let idx  = origin.indexOf(char);
+            origin   = origin.substring( (idx + char.length), origin.length);
+            console.log('index.js -> originFinal: '+origin);
+            if(origin.includes('localhost') || origin.includes('192') ) {
+                global.__DATABASE__ = global.__DB_LOCAL;
+            } else if(origin.includes('avantgard3') ) {
+                global.__DATABASE__ = global.__DB_TEST;
+            } else if(origin == 'avantgard2') {//Temporal hasta que no sea hibrido
+                global.__DATABASE__ = global.__DB_PROD;
+            } else {//Cuando deje de ser hibrido
+                global.__DATABASE__ = origin;
+            }
+        }
+        if(!process.env.IS_OFFLINE && request.socket.remoteAddress) {//en REMOTA y API Gateway
+          	process.env.USUARIO_BD = event.stageVariables.USUARIO_BD;
+          	process.env.BD_PASS    = event.stageVariables.BD_PASS;
+          	process.env.HOST_BD    = event.stageVariables.HOST_BD;
+          	process.env.PORT_BD    = event.stageVariables.PORT_BD;
+        }
+	}
+})
+```
 
 ***
 
