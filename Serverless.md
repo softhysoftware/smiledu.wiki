@@ -13,6 +13,7 @@ Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ru
 
     `npm install --save-dev serverless-offline`
 
+_Para probar que este funcionando todo ok, correr serverless offline con el siguiente comando:_ `sls offline start`
 **FrontEnd:**
 1. Service.ts
 
