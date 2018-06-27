@@ -17,6 +17,8 @@ _Para probar que este funcionando todo ok, correr serverless offline con el sigu
 
 `sls offline start`
 
+Deberían ver el siguiente mensaje en la consola: Serverless: Offline listening on http://localhost:3000
+
 ## FrontEnd
 **1. Service.ts**
 
