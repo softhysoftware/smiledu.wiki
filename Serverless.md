@@ -67,8 +67,11 @@ export class AppService{
 **1. Index.js**
 
     * En servidor/ cambiar el archivo index.js por oldindex.js
+
     * Cambiar newindex.js por index.js
+
     * En servidor/middlewares/ cambiar authenticated.js por oldauthenticated.js
+
     * Cambiar newauthenticated.js por authenticated.js
 
 **2. Serverless.yml**
