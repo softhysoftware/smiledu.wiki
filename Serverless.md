@@ -85,8 +85,7 @@ miFuncionBackEnd:
 ```
 **Recordar:** Todas las funciones de todos los módulos se pondrán en serverless.yml, solo con fines para poder correrlo en local. Para que las funciones sean deployadas en **Amazon Web Services (AWS)** se deberán crear microservicios, es decir un index.js acompañador de su serverless.yml, ambos archivos pueden llegar a contener hasta 35 funciones y deberán ser ubicados en la raíz.
 
-**Ejemplo:** Para referenciar jerarquía se usan 2 espacios.
-Para nombrar su .yml usar
+**Nomenclatura del yml:** 
 
 ```
 serverless_<<modulo>>-<<submodulo>><<correlativo>>.yml
