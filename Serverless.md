@@ -1,6 +1,7 @@
 
 **Instalación**
 1. Instalar serverless. Esto les crear unos archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\diego\AppData\Roaming\npm
+***
 `npm install serverless`
 
 **FrontEnd:**
