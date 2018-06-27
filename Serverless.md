@@ -74,14 +74,15 @@ export class AppService{
 **2. Serverless.yml**
 
    En este archivo van a poner todos las funciones que serán consumidas desde el front, si tienen una función que se usa dentro del back, no es necesario ponerla en el .yml
+
    El formato es el siguiente:
 
-    ```
-    miFuncionBackEnd:
-    handler: index.handler
-    events:
-      - http: 'GET /ruta/en/express/miFuncionBackEnd/'
-    ```
+```
+miFuncionBackEnd:
+handler: index.handler
+events:
+  - http: 'GET /ruta/en/express/miFuncionBackEnd/'
+```
 
 **3. index_modulo-micro.yml**
 
