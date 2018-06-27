@@ -77,7 +77,7 @@ export class AppService{
 
    El formato es el siguiente:
 
-```
+```yaml
 miFuncionBackEnd:
   handler: index.handler
   events:
