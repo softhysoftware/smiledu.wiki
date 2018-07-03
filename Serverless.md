@@ -243,4 +243,5 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 2. Buscar el servicio Cloudwatch
 3. Ubicar Logs en el panel de la izquierda y entrar
 4. Filtrar los LogsGroups ingresando el siguiente sujifo en la caja de texto
+
 `/aws/lambda/smiledu-backend-`
