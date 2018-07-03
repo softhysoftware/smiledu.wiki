@@ -232,3 +232,5 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 `Offline listening on http://localhost:3000`
 
 ## Deploy (próximamente)
+1. Poner el archivo credentials en C:\Users\miusuario\.aws e ingresar las credenciales de AWS
+2. Ubicarse en servidor y correr `sls deploy`
