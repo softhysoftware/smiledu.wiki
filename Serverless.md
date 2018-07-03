@@ -242,6 +242,6 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 1. Logearse en: https://softhy.signin.aws.amazon.com/console
 2. Buscar el servicio Cloudwatch
 3. Ubicar Logs en el panel de la izquierda y entrar
-4. Filtrar los LogsGroups ingresando el siguiente sujifo en la caja de texto
+4. Filtrar los LogsGroups ingresando el siguiente sufijo en la caja de texto
 
-`/aws/lambda/smiledu-backend-`
+    `/aws/lambda/smiledu-backend-`
