@@ -231,6 +231,9 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 
 `Offline listening on http://localhost:3000`
 
-## Deploy (próximamente)
+## Deploy
 1. Poner el archivo credentials en C:\Users\miusuario\.aws e ingresar las credenciales de AWS
-2. Ubicarse en servidor y correr `sls deploy`
+2. Cambiar el serverless.yml a serverless_tmp.yml
+3. Cambiar el serverless_microservicio.yml a serverless.yml
+4. Ubicarse en servidor y correr `sls deploy`
+5. Antes de hacer push o pull revertir los cambios a los archivos yml.
