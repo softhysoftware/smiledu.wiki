@@ -16,7 +16,6 @@ input(type="file", (change)="fileChange($event)", placeholder="Upload file",
 ```javascript
     fileChange(event) {
         let fileList: FileList = event.target.files;
-        console.log(fileList);
         if(fileList.length > 0) {
             let file: File = fileList[0];
             let formData:FormData = new FormData();
@@ -32,4 +31,60 @@ input(type="file", (change)="fileChange($event)", placeholder="Upload file",
         }
     }
 
+```
+
+**3. Service**
+
+No es necesario enviar los headers, para este caso se creó un vacío, pueden probar si es que no es necesario enviarlo vacío, ahorraría código, queda en Uds en comprobar eso.
+
+```javascript
+
+buildServiceNoHeader() {
+    let headers = new HttpHeaders({ });
+    return { headers : headers };
+}
+
+uploadFile(obj) : Observable<any> {
+    this.header = this._headersService.buildServiceNoHeader();
+    return this._http.post(this.globals.__URL_BACKEND__ + '/api/registro/uploadFile', obj, this.header);
+}
+```
+
+##Backend
+
+**1. Instalar multiparty**
+Instalar el module `npm install multiparty` 
+
+**2. Recibir el archivo y mandarlo a S3**
+
+```javascript
+function uploadFile(req, res) {
+    let multiparty = require('multiparty');
+    let fs = require('fs');
+    let form = new multiparty.Form();
+    form.parse(req, function(err, fields, files) {
+        console.log(files);//Archivos que envio el front
+        let AWS = require('aws-sdk');
+        let s3 = new AWS.S3({
+            region: 'us-east-1'
+        });
+        let keys = Object.keys(files);
+        return Promise.all(keys.map(function (row) {
+            row = files[row][0];
+            let params = {
+                Bucket       : 'smiledustore',
+                Key          : 'uploads/'+row.originalFilename,//Ruta + nombre de archivo
+                Body         : fs.createReadStream(row.path), //Crea un buffer del archivo
+                ACL          : 'public-read',
+                StorageClass : 'REDUCED_REDUNDANCY',
+                ContentType  : row.headers['content-type']
+            };
+            return sendFileS3(s3, params);
+        })).then(result => {
+            res.status(200).send('Se subieron los archivos');
+        }).catch(err => {
+            res.status(500).send(err);
+        });
+    });
+}
 ```
