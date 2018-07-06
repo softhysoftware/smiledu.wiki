@@ -3,9 +3,9 @@
 
 Importar el controlador requerido, el salto de folders es dependiendo la jerarquía de sus archivos.
 
-La variable `buffer` la devuelve los métodos que usan cuando crear un archivo.
-
-Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar de buffer.
+* La variable `buffer` la devuelve los métodos que usan cuando crear un archivo.
+* Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar de buffer.
+* global.__S3_DOWN_BKT Es una variable global que genera la ruta de s3 dependiendo si es local o remota.
 
 ```javascript
 let c_s3 = require('../../aws/s3/c_s3');
@@ -17,6 +17,13 @@ c_s3.uploadFile_S3(global.__S3_DOWN_BKT, '', filename, buffer).then(resu => {
     console.log(err);
     res.status(500).send(err);
 });
+```
+
+**2. Variable global**
+Agregar la siguiente línea en sus index_microservicio.js
+
+```javascript
+global.__S3_PATH = (isOffline) ? global.__S3_LOCAL : global.__S3_REAL;
 ```
 
 ## Frontend
