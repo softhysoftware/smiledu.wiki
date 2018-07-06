@@ -5,11 +5,12 @@ Importar el controlador requerido, el salto de folders es dependiendo la jerarqu
 
 * La variable `buffer` la devuelve los métodos que usan cuando crear un archivo.
 * Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar de buffer.
-* global.__S3_DOWN_BKT Es una variable global que genera la ruta de s3 dependiendo si es local o remota.
+* `global.__S3_DOWN_BKT` Es una variable global que genera la ruta de s3 dependiendo si es local o remota.
+* Se debe generar un nombre que no se repita (es necesario). Para eso sirve la variable rdm.
 
 ```javascript
 let c_s3 = require('../../aws/s3/c_s3');
-let rdm = Math.random().toString(36).substr(2, 14);//Generar un nombre que no se repita (es necesario).
+let rdm = Math.random().toString(36).substr(2, 14);
 var filename = 'descarga_reporte_'+rdm+'.xlsx';
 c_s3.uploadFile_S3(global.__S3_DOWN_BKT, '', filename, buffer).then(resu => {
     res.send({ ruta : resu.url });
