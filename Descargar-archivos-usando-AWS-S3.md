@@ -1,8 +1,7 @@
 ## Backend
 **1. Llamar a la función upload de s3.**
 
-Importar el controlador requerido, el salto de folders es dependiendo la jerarquía de sus archivos.
-
+* Importar el controlador requerido, el salto de folders es dependiendo la jerarquía de sus archivos.
 * La variable `buffer` la devuelve los métodos que usan cuando crear un archivo.
 * Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar de buffer.
 * `global.__S3_DOWN_BKT` Es una variable global que genera la ruta de s3 dependiendo si es local o remota.
@@ -21,6 +20,7 @@ c_s3.uploadFile_S3(global.__S3_DOWN_BKT, '', filename, buffer).then(resu => {
 ```
 
 **2. Variable global**
+
 Agregar la siguiente línea en sus index_microservicio.js
 
 ```javascript
