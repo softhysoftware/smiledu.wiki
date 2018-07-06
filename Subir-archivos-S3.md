@@ -4,5 +4,6 @@ Para enviar archivos al servidor es necesario enviar el archivo en un FormData y
 
 **1. Pug**
 ```pug
-input(type="file", (change)="fileChange($event)", placeholder="Upload file", accept=".pdf,.doc,.docx,.txt")
+input(type="file", (change)="fileChange($event)", placeholder="Upload file",
+      accept=".pdf,.doc,.docx,.txt")
 ```
