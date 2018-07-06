@@ -1,9 +1,9 @@
 ## Backend
 **1. Llamar a la función upload de s3.**
 
-* Importar el controlador requerido, el salto de folders es dependiendo la jerarquía de sus archivos.
-* La variable `buffer` la devuelve los métodos que usan cuando crear un archivo.
-* Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar de buffer.
+* Importar el controlador requerido, el salto de folders es dependiendo la jerarquía de sus archivos. `require('../../aws/s3/c_s3')`
+* La variable `buffer` la devuelve los métodos que usan cuando crean un archivo.
+* Si tienen un archivo en disco (/tmp) pueden enviar la ruta del archivo en lugar del buffer.
 * `global.__S3_DOWN_BKT` Es una variable global que genera la ruta de s3 dependiendo si es local o remota.
 * Se debe generar un nombre que no se repita (es necesario). Para eso sirve la variable rdm.
 
@@ -30,7 +30,7 @@ global.__S3_PATH = (isOffline) ? global.__S3_LOCAL : global.__S3_REAL;
 ## Frontend
 **1. Service**
 
-Headers normales, ya que se está retornando un JSON y dentro la ruta del archivo en S3.
+Los Headers son los normales ('Content-Type': 'Application/json'), ya que se está retornando un JSON y dentro la ruta del archivo en S3.
 
 ```javascript
 getDataExcel(obj):Observable<any> {
