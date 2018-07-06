@@ -65,15 +65,23 @@ function uploadFile(req, res) {
     form.parse(req, function(err, fields, files) {
         console.log(files);//Archivos que envio el front
         let AWS = require('aws-sdk');
-        let s3 = new AWS.S3({
-            region: 'us-east-1'
-        });
+        let s3  = null;
+        if(!process.env.IS_OFFLINE) {
+            s3 = new AWS.S3({
+                region: 'us-east-1'
+            });
+        } else {
+            s3 = new AWS.S3({
+                s3ForcePathStyle: true,
+                endpoint: new AWS.Endpoint(global.__S3_PATH),
+            });
+        }
         let keys = Object.keys(files);
         let c_s3 = require('../../aws/s3/c_s3');
         return Promise.all(keys.map(function (row) {//Para subir 1 o + archivos
             row = files[row][0];
             //row.originalFilename es el nombre original, uds pueden chancar esta variable si quieren un nombre personalizado
-            c_s3.uploadFile_S3(global.__DATABASE__, 'uploads/', row.originalFilename, fs.createReadStream(row.path), row.headers['content-type']);
+            c_s3.uploadFile_S3(global.__DATABASE__, 'uploads/', row.originalFilename, fs.createReadStream(row.path), row.headers['content-type'], s3);
         })).then(result => {
             res.status(200).send('Se subieron los archivos');
         }).catch(err => {
