@@ -50,7 +50,7 @@ uploadFile(obj) : Observable<any> {
 }
 ```
 
-##Backend
+## Backend
 
 **1. Instalar multiparty**
 Instalar el module `npm install multiparty` 
@@ -71,15 +71,14 @@ function uploadFile(req, res) {
         let keys = Object.keys(files);
         return Promise.all(keys.map(function (row) {
             row = files[row][0];
-            let params = {
-                Bucket       : 'smiledustore',
-                Key          : 'uploads/'+row.originalFilename,//Ruta + nombre de archivo
-                Body         : fs.createReadStream(row.path), //Crea un buffer del archivo
-                ACL          : 'public-read',
-                StorageClass : 'REDUCED_REDUNDANCY',
-                ContentType  : row.headers['content-type']
-            };
-            return sendFileS3(s3, params);
+            //row.originalFilename es el nombre original, uds pueden chancar esta variable si quieren un nombre personalizado
+            let c_s3 = require('../../aws/s3/c_s3');
+            c_s3.uploadFile_S3(global.__DATABASE__, 'uploads/', row.originalFilename, fs.createReadStream(row.path), row.headers['content-type']).then(resu => {
+                res.send({  });
+            }).catch(err => {
+                console.log(err);
+                res.status(500).send(err);
+            })
         })).then(result => {
             res.status(200).send('Se subieron los archivos');
         }).catch(err => {
