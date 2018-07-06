@@ -53,3 +53,7 @@ generarExcel() {
 ```
 
 ## Local
+
+Instalar el simulador de s3 en local para pruebas.
+
+`npm install serverless-s3-local --save-dev`
