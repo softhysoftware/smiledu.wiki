@@ -69,16 +69,11 @@ function uploadFile(req, res) {
             region: 'us-east-1'
         });
         let keys = Object.keys(files);
-        return Promise.all(keys.map(function (row) {
+        let c_s3 = require('../../aws/s3/c_s3');
+        return Promise.all(keys.map(function (row) {//Para subir 1 o + archivos
             row = files[row][0];
             //row.originalFilename es el nombre original, uds pueden chancar esta variable si quieren un nombre personalizado
-            let c_s3 = require('../../aws/s3/c_s3');
-            c_s3.uploadFile_S3(global.__DATABASE__, 'uploads/', row.originalFilename, fs.createReadStream(row.path), row.headers['content-type']).then(resu => {
-                res.send({  });
-            }).catch(err => {
-                console.log(err);
-                res.status(500).send(err);
-            })
+            c_s3.uploadFile_S3(global.__DATABASE__, 'uploads/', row.originalFilename, fs.createReadStream(row.path), row.headers['content-type']);
         })).then(result => {
             res.status(200).send('Se subieron los archivos');
         }).catch(err => {
