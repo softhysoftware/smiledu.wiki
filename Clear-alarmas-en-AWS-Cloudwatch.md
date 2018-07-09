@@ -43,4 +43,16 @@ Verán una pantalla donde saldrán los datos de su métrica. Luego le darán cli
 
 ## 2. Crear la alarma
 
+1. Para crear la alarma llenar el formulario guiándose de la siguiente imagen.
+
+    * **A** Valor: 1 / Indica que si ocurre de 1 a más errores se ejecutará la alarma.
+    * **B** Valor: good (not breach...) / Indica que si no hay errores la alarma estará en estado OK (good)
+    * **C** Valor: 1 minute / Es el periodo en que la alarma busca por errores (cada minuto)
+    * **D** Valor: Sample count / Cada evento de errore cuenta como 1, se puede usar otros valores si se quieren usar agrupamientos
+    * **E** Valor: Errores_smiledu / Es un grupo creado con nuestros correos
+    * **F** Valor: los correos / Son los correos donde llegará la notificación, puede editarse esta lista.
+
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img7.jpg)
+
 ## 3. Editar la alarma
