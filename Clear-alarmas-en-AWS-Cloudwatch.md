@@ -18,6 +18,10 @@ A continuación tienen una guía para crear alarmas, bajo cierto criterio. Crear
 
   * **error** Cuando se imprima la palabra error, por eso es conveniente dejar solo un console.log() en los catch de sus controladores y que dentro en el mensaje tenga la palabra error.
 
+Texto a ingresar: 
+
+`?"Task timed out" ?"error"`
+
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img3.jpg)
 
 
