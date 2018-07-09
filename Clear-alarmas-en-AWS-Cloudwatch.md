@@ -24,6 +24,16 @@ Texto a ingresar:
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img3.jpg)
 
+4. Ponerle el nombre a su filtro
+
+`Task-timed-out-error`
+
+* En _Metric namespace_ hacer click en _Select existing namespace_ y seleccionar `Metricas_smiledu`
+* En _Metric name_ poner el nombre con la siguiente nomenclatura: Metric_<<tu_funcion>>_errores
+  Por ejemplo: `Metric_enviarReporte_errores`
+* Finalmente Create Filter
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img4.jpg)
 
 ## 2. Crear la alarma
 
