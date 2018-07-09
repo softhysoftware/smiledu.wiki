@@ -235,7 +235,7 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 1. Poner el archivo credentials en `C:\Users\miusuario\.aws` e ingresar las credenciales de AWS
 2. Activar bash como Terminal interno
 
-   * En Visual Code File > Preferences > Settings
+   * En Visual Code *File > Preferences > Settings*
    * Agregar `"terminal.integrated.shell.windows": "C:\\Program Files\\Git\\bin\\bash.exe"`
 
 3. Ingresar `./deploy.sh mi_microservicio`
