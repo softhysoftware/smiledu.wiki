@@ -34,6 +34,12 @@ Texto a ingresar:
 * Finalmente Create Filter
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img4.jpg)
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img5.jpg)
+
+5. Métrica creada
+
+Verán una pantalla donde saldrán los datos de su métrica. Luego le darán click al link **Create alarm**
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img6.jpg)
 
 ## 2. Crear la alarma
 
