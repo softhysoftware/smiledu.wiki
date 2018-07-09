@@ -234,6 +234,8 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 ## Deploy
 1. Poner el archivo credentials en `C:\Users\miusuario\.aws` e ingresar las credenciales de AWS
 2. Activar bash como Terminal interno
+   2.1 En Visual Code File > Preferences > Settings
+   2.2 Agregar `"terminal.integrated.shell.windows": "C:\\Program Files\\Git\\bin\\bash.exe"`
 3. Ingresar `./deploy.sh mi_microservicio`
 
 ## Cloudwatch Logs
