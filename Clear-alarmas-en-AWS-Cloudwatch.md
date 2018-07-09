@@ -37,7 +37,7 @@ Texto a ingresar:
 
 `Task-timed-out-error`
 
-* En _Metric namespace_ hacer click en _Select existing namespace_ y seleccionar `Metricas_smiledu`
+* En _Metric namespace_ poner `Metricas_smiledu`
 * En _Metric name_ poner el nombre con la siguiente nomenclatura: Metric_<<tu_funcion>>_errores
   Por ejemplo: `Metric_enviarReporte_errores`
 * Finalmente Create Filter
