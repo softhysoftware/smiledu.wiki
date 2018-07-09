@@ -233,10 +233,8 @@ Deberían ver el siguiente mensaje en la consola: Serverless:
 
 ## Deploy
 1. Poner el archivo credentials en `C:\Users\miusuario\.aws` e ingresar las credenciales de AWS
-2. Cambiar el serverless.yml a serverless_tmp.yml
-3. Cambiar el serverless_microservicio.yml a serverless.yml
-4. Ubicarse en servidor y correr `sls deploy`
-5. Antes de hacer push o pull revertir los cambios a los archivos yml.
+2. Activar bash como Terminal interno
+3. Ingresar `./deploy.sh mi_microservicio`
 
 ## Cloudwatch Logs
 1. Logearse en: https://softhy.signin.aws.amazon.com/console
