@@ -53,6 +53,9 @@ Texto a ingresar:
 Verán una pantalla donde saldrán los datos de su métrica. Luego le darán click al link **Create alarm**
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img6.jpg)
 
+
+***
+
 ## 2. Crear la alarma
 
 1. Para crear la alarma llenar el formulario guiándose de la siguiente imagen.
@@ -67,13 +70,22 @@ Verán una pantalla donde saldrán los datos de su métrica. Luego le darán cli
 Finalmente _Save Changes_
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img7.jpg)
 
+
+***
+
 2. Su alarma ha sido creada y deberían ver que el contador de OK sube.
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img8.jpg)
+
+
+***
 
 ## 3. Editar la alarma
 
 1. En cloudwatch ir a alarmas y aparecerá una tabla con todas las alarmas creadas.
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img9.jpg)
+
+
+***
 
 2. Pueden editar la alarma, lo más común es la lista de correos destinatarios.
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img10.jpg)
