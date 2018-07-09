@@ -9,6 +9,18 @@ A continuación tienen una guía para crear alarmas, bajo cierto criterio. Crear
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img1.jpg)
 
+2. Crear Filtro
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img2.jpg)
+
+3. Ingresar el patrón para detectar un error en nuestro caso buscamos por las palabras:
+  * **Task timed out** Cuando la función sobrepasa el tiempo permitido, esto se configura en el .yml y tiene como máximo tiempo 5 minutos.
+
+  * **error** Cuando se imprima la palabra error, por eso es conveniente dejar solo un console.log() en los catch de sus controladores y que dentro en el mensaje tenga la palabra error.
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img3.jpg)
+
+
 ## 2. Crear la alarma
 
 ## 3. Editar la alarma
