@@ -17,7 +17,7 @@ Todas las funciones que invocan a un objeto de la BD, tiene que retornar un prom
 * **7. (VERDE)** Si el query trajo los datos usar `resolve()`
 * **8. (VERDE)** Si hubo algún error retornar `reject({ msj : global.MSJ_ERROR, err : err })` Un mensaje genérico msj y el detalle del error, esto se imprimirá en el `console.log` que habrá en el Controlador.
 
-## 1. Lógica (Controladores)
+## 2. Lógica (Controladores)
 
 ***
 
