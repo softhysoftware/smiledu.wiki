@@ -1,4 +1,4 @@
-## 1. Queries
+## 1. Queries (Modelos)
 
 ***
 
@@ -17,3 +17,12 @@ Todas las funciones que invocan a un objeto de la BD, tiene que retornar un prom
 * **7. (VERDE)** Si el query trajo los datos usar `resolve()`
 * **8. (VERDE)** Si hubo algún error retornar `reject({ msj : global.MSJ_ERROR, err : err })` Un mensaje genérico msj y el detalle del error, esto se imprimirá en el `console.log` que habrá en el Controlador.
 
+## 1. Lógica (Controladores)
+
+***
+
+En las funciones que reciben las peticiones (request) y responden (response) al cliente, no se retornarán promises, se agrupará el código en un bloque try y catch y se llamarán a otras funciones que sí retornen promises (otros controladores o models).
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img12.jpg)
+
+* **A. (ROJO)** Las funciones 
