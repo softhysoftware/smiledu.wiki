@@ -1,8 +1,8 @@
-## Queries
+## 1. Queries
 
 ***
 
-## I. Todas las funciones que invocan a un objeto de la BD, tiene que retornar un promise, ya que se usa la libretia **pgpromise**. A continuación se muestra qué cosas no hacer (en rojo) y las cosas que sí deben hacer (verde).
+Todas las funciones que invocan a un objeto de la BD, tiene que retornar un promise, ya que se usa la libretia **pgpromise**. A continuación se muestra qué cosas no hacer (en rojo) y las cosas que sí deben hacer (verde).
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img11.jpg)
 
