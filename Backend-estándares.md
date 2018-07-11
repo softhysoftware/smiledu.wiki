@@ -10,3 +10,10 @@
 
 * **2. (ROJO)** Poner su CASE WHEN en una sola línea siempre y cuando sea corto.
 * **3. (ROJO)** En el caso que el CASE WHEN sea amplio, ponerlo en múltiples líneas y poner el END exactamente en la misma línea vertical que el CASE.
+* **4. (ROJO)** No poner el `.then()` en otra línea y no invocar un callback. No enviar callbacks!
+* **5. (ROJO)** No poner el `.catch()` en otra línea y no usar `console.log()`
+
+* **6. (VERDE)** La función debe retornar un promise.
+* **7. (VERDE)** Si el query trajo los datos usar `resolve()`
+* **8. (VERDE)** Si hubo algún error retornar `reject({ msj : global.MSJ_ERROR, err : err })` Un mensaje genérico msj y el detalle del error, esto se imprimirá en el `console.log` que habrá en el Controlador.
+
