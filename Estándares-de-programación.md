@@ -61,3 +61,26 @@ ERROR_GENERICO  CONSTANT CHARACTER VARYING := 'Hubo un error';
 ```
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img14.jpg)
+
+Para recibir estos valores se debe hacer de la siguiente manera:
+
+Captura el mensaje
+
+`msj : res.msj`
+
+Captura el código del error
+
+`err : res.status`
+
+Captura el mensaje de error detallado, en el caso que exista.
+
+`stack_error : (res.stack_error ? res.stack_error : null)`
+
+
+```javascript
+dbp.one(sql, params).then(res => {
+    return resolve({ msj : res.msj, err : res.status, stack_error : (res.stack_error ? res.stack_error : null) });
+}).catch(err => {
+    return reject({ msj : global.MSJ_ERROR, err : err});
+});
+```
