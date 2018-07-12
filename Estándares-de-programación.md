@@ -30,9 +30,9 @@ En las funciones que reciben las peticiones (request) y responden (response) al 
 * **C. (ROJO)** Usar las globales para setear los códigos de error HTTP. `globals.HTTP_200; globals.HTTP_500; globals.HTTP_400;`
 * **D. (ROJO)** En el catch no tiene que usarse el console.log() ni enviar el error 400 ya que es un error no controlado y eso es error 500.
 
-* **E. (VERDE)** Las conexiones a BD tienen que finalizarse antes de responder al cliente tanto en el then como en el catch final.
-* **F. (VERDE)** En los catch de los promises se detecta si el status existe en el objeto err quiere decir que es un error controlado y se responde al cliente con ese status y si no existe se lanza la excepción al catch principal.
-* **G. (VERDE)** En el catch principal llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log.
+* **E. (VERDE)** Promise chaining o encadenamiento de promises es usado para darle un order a peticiones asíncronas, en este ejemplo se pasan datos de promise a promise como se muestra en la imagen.
+* **F. (VERDE)** En el último then() se sabe que todo ocurrió correctamente y es entonces cuando se le responde al usuario con código HTTP 200 (usar global).
+* **G. (VERDE)** En el catch llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log. Solo debe haber un catch.
 
 ## 3. Queries a Funciones de BD (Modelos)
 
