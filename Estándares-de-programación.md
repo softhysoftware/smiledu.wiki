@@ -33,3 +33,31 @@ En las funciones que reciben las peticiones (request) y responden (response) al 
 * **E. (VERDE)** Las conexiones a BD tienen que finalizarse antes de responder al cliente tanto en el then como en el catch final.
 * **F. (VERDE)** En los catch de los promises se detecta si el status existe en el objeto err quiere decir que es un error controlado y se responde al cliente con ese status y si no existe se lanza la excepción al catch principal.
 * **G. (VERDE)** En el catch principal llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log.
+
+## 3. Queries a Funciones de BD (Modelos)
+
+***
+
+Al invocar una función de BD, esta debe retornar un objeto en el cual se detalle el status del error (0, 1 o 2), el texto del mensaje de confirmación o si hubo un error y el mensaje detallado del error (muchas veces es el texto que retorna el motor de BD).
+
+* **1. Validar los errores primero**
+
+Siempre primero hay que buscar el error y dentro del IF poner el **RAISE EXCEPTION** para que lo mande al **EXCEPTION** Y poder controlarlo. Como se ve en la imagen se usa un **ERRCODE** y un **MESSAGE**, en **ERRCODE** poner **SMILEDU** y en **MESSAGE** el mensaje que se le mostrará al usuario. **OJO:** No hardcodear mensajes en el Node ni en el Front.
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img13.jpg)
+
+* **2. Manejo de errores**
+
+Toda función debe tener el bloque **EXCEPTION** y manejar dos tipos de errores (Controlador y otros).
+
+* **A)** Tal y como se muestra en la imagen se usa `WHEN SQLSTATE = 'SMILEDU' THEN` para los errores controlados y este solo retorna el objeto JSON con el status en 1 y el mensaje de error.
+
+* **B)** Para los errores no controlados se usa el bloque OTHERS y este envía un objeto extra **stack_error**, esta variable contiene detalles sobre el error ocurrido. Este mensaje no se muestra al usuario pero sirve para que el Node pueda imprimirlo y así nos llegué como notificación.
+
+En todas las funciones declarar la siguiente constante. Es usado para los errores no controlados (OTHERS) y poder mostrarle al usuario. **Ojo:** No mostrarle más detalles al usuario, solo este mensaje.
+
+```sql
+ERROR_GENERICO  CONSTANT CHARACTER VARYING := 'Hubo un error';
+```
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img14.jpg)
