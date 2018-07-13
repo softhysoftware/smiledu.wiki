@@ -55,7 +55,7 @@ Siempre primero hay que buscar el error y dentro del IF poner el **RAISE EXCEPTI
 
 Toda función debe tener el bloque **EXCEPTION** y manejar dos tipos de errores (Controlador y otros).
 
-* **A)** Tal y como se muestra en la imagen se usa `WHEN SQLSTATE = 'SMILEDU' THEN` para los errores controlados y este solo retorna el objeto JSON con el status en 1 y el mensaje de error.
+* **A)** Tal y como se muestra en la imagen se usa `WHEN SQLSTATE = 'SMILE' THEN` para los errores controlados y este solo retorna el objeto JSON con el status en 1 y el mensaje de error.
 
 * **B)** Para los errores no controlados se usa el bloque OTHERS y este envía un objeto extra **stack_error**, esta variable contiene detalles sobre el error ocurrido. Este mensaje no se muestra al usuario pero sirve para que el Node pueda imprimirlo y así nos llegué como notificación.
 
