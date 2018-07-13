@@ -47,7 +47,7 @@ Al invocar una función de BD, esta debe retornar un objeto en el cual se detall
 
 * **1. Validar los errores primero**
 
-Siempre primero hay que buscar el error y dentro del IF poner el **RAISE EXCEPTION** para que lo mande al **EXCEPTION** Y poder controlarlo. Como se ve en la imagen se usa un **ERRCODE** y un **MESSAGE**, en **ERRCODE** poner **SMILEDU** y en **MESSAGE** el mensaje que se le mostrará al usuario. **OJO:** No hardcodear mensajes en el Node ni en el Front.
+Siempre primero hay que buscar el error y dentro del IF poner el **RAISE EXCEPTION** para que lo mande al **EXCEPTION** Y poder controlarlo. Como se ve en la imagen se usa un **ERRCODE** y un **MESSAGE**, en **ERRCODE** poner **SMILE** y en **MESSAGE** el mensaje que se le mostrará al usuario. **OJO:** No hardcodear mensajes en el Node ni en el Front.
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img13.jpg)
 
