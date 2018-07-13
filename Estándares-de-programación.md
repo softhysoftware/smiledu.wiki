@@ -33,7 +33,11 @@ En las funciones que reciben las peticiones (request) y responden (response) al 
 * **E. (VERDE)** Promise chaining o encadenamiento de promises es usado para darle un order a peticiones asíncronas, en este ejemplo se pasan datos de promise a promise como se muestra en la imagen.
 * **F. (VERDE)** En el último then() se sabe que todo ocurrió correctamente y es entonces cuando se le responde al usuario con código HTTP 200 (usar global).
 * **G. (VERDE)** En el catch llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log.
-* **H. (VERDE)** Usar un try / catch si es que se tiene código fuera de los promises, en este caso buscar el error con un if y lanzar el error de la siguiente manera: `throw { msj : 'Tu mensaje de error' }`
+* **H. (VERDE)** Usar un try / catch si es que se tiene código fuera de los promises, en este caso buscar el error con un if y lanzar el error de la siguiente manera:
+
+ `throw { msj : 'Tu mensaje de error' }`
+
+**Nota:** Pueden omitir el try catch si no tuvieran código fuera de los promises.
 
 ## 3. Queries a Funciones de BD (Modelos)
 
