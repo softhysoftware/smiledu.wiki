@@ -13,6 +13,8 @@
 * Obtener el PID según el puerto: `sudo netstat -lpn |grep :numero_puerto`
 * Matar un proceso según su PID: `kill numero_pid`
 * Conocer la ruta de un objeto: `whereis nombre_objeto`
+* Buscar un archivo: `find . -type d | grep DIRNAME`
+* Zipear archivos: `zip -r compressed_filename.zip foldername` * si quieres todos los archivos
 
 ## GIT :
 ### Configuración
