@@ -67,6 +67,8 @@ Verán una pantalla donde saldrán los datos de su métrica. Luego le darán cli
     * **E**) Valor: Errores_smiledu / Es un grupo creado con nuestros correos
     * **F**) Valor: los correos / Son los correos donde llegará la notificación, puede editarse esta lista.
 
+**TIP:** En la descripción de la alarma pongan la ruta en cloudwatch de su log para poder encontrarlo más rápido.
+
 Finalmente _Save Changes_
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img7.jpg)
 
