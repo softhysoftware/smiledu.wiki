@@ -17,27 +17,41 @@ Todas las funciones que invocan a un objeto de la BD, tiene que retornar un prom
 * **7. (VERDE)** Si el query trajo los datos usar `resolve()`
 * **8. (VERDE)** Si hubo algún error retornar `reject({ msj : global.MSJ_ERROR, err : err })` Un mensaje genérico msj y el detalle del error, esto se imprimirá en el `console.log` que habrá en el Controlador.
 
-## 2. Lógica (Controladores)
+## 2. Lógica (Controladores) - async/await
 
 ***
 
 En las funciones que reciben las peticiones (request) y responden (response) al cliente, no se retornarán promises, se agrupará el código en un bloque try y catch y se llamarán a otras funciones que sí retornen promises (otros controladores o models).
 
-![](https://github.com/softhysoftware/smiledu/blob/master/img/img12.jpg)
+Async/await es usado para escribir código asíncrono con la sintaxis o estilo de código síncrono, esto hace que se vea más ordenado y es fácil de entender. Reduce altamente la cantidad de líneas de código y es simple de entender.
 
-* **A. (ROJO)** Las funciones que se invocan deben retornar promises y ya no enviar funciones callback.
-* **B. (ROJO)** Tratar de evitar la anidación de llamadas a Base de datos, deberían hacerse en 1 sola llamada, pero si el caso se da a que se tienen que usar mas de una función es válido.
-* **C. (ROJO)** Usar las globales para setear los códigos de error HTTP. `globals.HTTP_200; globals.HTTP_500; globals.HTTP_400;`
-* **D. (ROJO)** En el catch no tiene que usarse el console.log() ni enviar el error 400 ya que es un error no controlado y eso es error 500.
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img16.jpg)
 
-* **E. (VERDE)** Promise chaining o encadenamiento de promises es usado para darle un order a peticiones asíncronas, en este ejemplo se pasan datos de promise a promise como se muestra en la imagen.
-* **F. (VERDE)** En el último then() se sabe que todo ocurrió correctamente y es entonces cuando se le responde al usuario con código HTTP 200 (usar global).
-* **G. (VERDE)** En el catch llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log.
-* **H. (VERDE)** Usar un try / catch si es que se tiene código fuera de los promises, en este caso buscar el error con un if y lanzar el error de la siguiente manera:
+**1.** En el lado izquierdo tenemos una función que escucha la petición del cliente y le retornará una respuesta.
+**2.** Las funciones de la derecha son 3 tipos de funciones que usamos: llamadas a BD, Promises y funciones sin promises.
+**3.** Solo se usará try-catch en las funciones (req,res).
+**4.** La función `function_BD()` no llama tiene de necesidad de usar await asi que no se le pone async.
+**5.** La función `functionLogica()` que retorna un Promise sí necesita async pero no al inicio de la función sino en el bloque del `return Promise`.
+**6.** La función `functionLogica_Otro()` es una alternativa a los promises y son válidas, recuerda aquí usar `throw` con status 400 y retornar un objeto como respuesta.
+**7.** Si dentro de un if usan `reject()` o throw NO ES NECESARIO USAR UN ELSE ya que la ejecución terminará abruptamente y se irá al catch. En el caso de `reject()` anteponer el `return`.
 
- `throw { msj : 'Tu mensaje de error' }`
 
-**Nota:** Pueden omitir el try catch si no tuvieran código fuera de los promises.
+* **A)** async/await: Toda funcion tiene que tener la palabra async al inicio para poder usar await en el cuerpo de la función. Es una regla!. Solo se pueden invocar funciones con await que retornen promises o tengan async.
+
+* **B)** Manejo de errores: Los reject y los throw son capturados en el catch, esto simplifica el manejo de errores y facilita el debugeo.
+
+* No es necesario usar try catch en las funciones que son invocadas.
+
+Ejemplo:
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img15.jpg)
+
+**Tener en cuenta:**
+* Las funciones que se invocan deben retornar promises y ya no enviar funciones callback.
+* Evitar la anidación de llamadas a Base de datos, deberían hacerse en 1 sola llamada, pero si el caso se da a que se tienen que usar mas de una función es válido (sustentar al equipo).
+* Usar las globales para setear los códigos de error HTTP. `globals.HTTP_200; globals.HTTP_500; globals.HTTP_400;`
+* En el catch no tiene que usarse el console.log() ni enviar el error 400 ya que es un error no controlado y eso es error 500.
+* En el catch llamar a la función global `print_response_error()` Esta función responde con error 500 al cliente e imprime el log.
 
 ## 3. Queries a Funciones de BD (Modelos)
 
