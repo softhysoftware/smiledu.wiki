@@ -42,6 +42,7 @@ Async/await es usado para escribir código asíncrono con la sintaxis o estilo d
 **7.** Si dentro de un if usan `reject()` o throw NO ES NECESARIO USAR UN ELSE ya que la ejecución terminará abruptamente y se irá al catch. En el caso de `reject()` anteponer el `return`.
 
 
+
 * **A)** async/await: Toda funcion tiene que tener la palabra async al inicio para poder usar await en el cuerpo de la función. Es una regla!. Solo se pueden invocar funciones con await que retornen promises o tengan async.
 
 * **B)** Manejo de errores: Los reject y los throw son capturados en el catch, esto simplifica el manejo de errores y facilita el debugeo.
