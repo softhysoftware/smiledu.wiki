@@ -28,11 +28,17 @@ Async/await es usado para escribir código asíncrono con la sintaxis o estilo d
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img16.jpg)
 
 **1.** En el lado izquierdo tenemos una función que escucha la petición del cliente y le retornará una respuesta.
+
 **2.** Las funciones de la derecha son 3 tipos de funciones que usamos: llamadas a BD, Promises y funciones sin promises.
+
 **3.** Solo se usará try-catch en las funciones (req,res).
+
 **4.** La función `function_BD()` no llama tiene de necesidad de usar await asi que no se le pone async.
+
 **5.** La función `functionLogica()` que retorna un Promise sí necesita async pero no al inicio de la función sino en el bloque del `return Promise`.
+
 **6.** La función `functionLogica_Otro()` es una alternativa a los promises y son válidas, recuerda aquí usar `throw` con status 400 y retornar un objeto como respuesta.
+
 **7.** Si dentro de un if usan `reject()` o throw NO ES NECESARIO USAR UN ELSE ya que la ejecución terminará abruptamente y se irá al catch. En el caso de `reject()` anteponer el `return`.
 
 
