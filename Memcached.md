@@ -1,0 +1,31 @@
+Amazon ElastiCache para Memcached es un servicio de almacén de clave-valor en memoria compatible con Memcached que se puede utilizar como caché o almacén de datos. Ofrece el rendimiento, la facilidad de uso y la simplicidad de Memcached. ElastiCache para Memcached es escalable, seguro y está completamente administrado, lo que lo transforma en el candidato ideal para casos de uso en los que los datos de acceso frecuente deben permanecer en memoria. Es una excelente opción para casos de uso de la web, aplicaciones móviles, videojuegos, tecnología publicitaria y E-Commerce. [Link](https://aws.amazon.com/es/elasticache/memcached/)
+
+## YAML
+
+Para usar memcached se tiene que configurar en el .yml, se tiene que agregar a qué VPC conectarse, la configuración es sencilla y se detecta automáticamente si es test o prod.
+
+```yml
+vpc: ${file(config-${self:provider.stage}.yml):vpc}
+```
+
+Finalmente quedaría de la siguiente manera:
+
+```yml
+  loginGeneral:
+    handler: index_${self:custom.customDomain.basePath}.handler
+    events:
+      - http:
+          path: /api/general/loginGeneral
+          method: post
+          cors : true
+    vpc: ${file(config-${self:provider.stage}.yml):vpc}
+```
+
+## IAM (permisos)
+
+Al microservicio se le agrega el siguiente permiso: **AWSLambdaVPCAccessExecutionRole**
+
+## Código
+
+Para usar memcached se ha creado una clase que tiene dos funciones __set para grabar un valor y __get para obtener el valor guardado usando una clave.
+La idea es verificar primero si la clave existe usando __get, si no existe se consulta de Base de datos y el valor obtenido se guarda en cache usando __set para que en una siguiente acción ya tener el valor y no ir a base de datos de esa manera agilizando el backend.
