@@ -48,14 +48,17 @@ Las claves tienen que ser únicas ya que si se usa una igual el valor será sobr
 Ejemplo de uso:
 
 ```javascript
+let permisos = [];
 if(!process.env.IS_OFFLINE) {//Solo aplica el uso en remota
     let mem = require('../modulos/utils/utiles/c_memcached');
     let clave = global.__DATABASE__+'.'+id_usuario+'.'+tipo_usuario+'.'+'PERMISOS';
-    let permisos = await mem.__get(clave);
-    if(!permisos) {
-        let perms = await traerDatadeBaseDatos();
+    permisos = await mem.__get(clave); // Se trae de cache
+    if(!permisos) {//No es necesario ir a BD si hay valores
+        permisos = await traerDatadeBaseDatos();
         await mem.__set(clave, perms, 3600);//3600 segundos es 1 hora (solo un ejemplo)
     }
+} else {//En la local ir a BD siempre
+    permisos = await traerDatadeBaseDatos();
 }
 ```
 
