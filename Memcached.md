@@ -27,5 +27,12 @@ Al microservicio se le agrega el siguiente permiso: **AWSLambdaVPCAccessExecutio
 
 ## Código
 
-Para usar memcached se ha creado una clase que tiene dos funciones __set para grabar un valor y __get para obtener el valor guardado usando una clave.
-La idea es verificar primero si la clave existe usando __get, si no existe se consulta de Base de datos y el valor obtenido se guarda en cache usando __set para que en una siguiente acción ya tener el valor y no ir a base de datos de esa manera agilizando el backend.
+Para usar memcached se ha creado una clase que tiene dos funciones `__set` para grabar un valor y `__get` para obtener el valor guardado usando una clave.
+La idea es verificar primero si la clave existe usando `__get`, si no existe se consulta de Base de datos y el valor obtenido se guarda en cache usando `__set` para que en una siguiente acción ya tener el valor y no ir a base de datos de esa manera agilizando el backend.
+
+La función `__get` pide solo un parámetro (clave).
+
+La función `__set` pide tres parámetros
+* **clave:** Llave única con la que se guardará un valor, si se usa la misma reemplazará un valor previamente guardado.
+* **clave:** Valora guardar (1MB límite)
+* **tiempo:** Duración en segundos que se mantiene vivo el valor guardado.
