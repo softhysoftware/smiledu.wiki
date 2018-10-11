@@ -58,3 +58,13 @@ if(!process.env.IS_OFFLINE) {//Solo aplica el uso en remota
     }
 }
 ```
+
+## Refrescar datos guardados
+
+Para actualiar los datos registrados en cache es necesario invalidar o borrar los datos, la primera forma es esperar a que transcurra el tiempo de vida que se le dio a la variable. Si se desea refrescar su valor antes de que expire es necesario hacerlo a mano y para esto se tiene que tener que implementar un proceso de eliminación de variables. Por ejemplo: si se guardó en cache el histórico de deudas de un estudiante cuando se haga un pago de las deudas del estudiante asegurarse de limpiar todas las variables que guarden estos datos.
+
+Esto es una tarea compleja ya que se tendrán valores en común para todo un colegio como colegio.color, colegio.logo, etc y valores asignados a un usuario en específico colegio.id_usuario y remover el cache de todos los usuario sería una tarea ardua, es por eso que se tiene que elegir un tiempo de vida razonable y los datos a guardar que no sean volátiles.
+
+## Lo que falta
+
+Si el servidor memcached se satura o no acepta conexiones no debería generar errores y pasar directamente a la base de datos para no perder la funcionalidad.
