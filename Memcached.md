@@ -40,6 +40,7 @@ La función `__set` pide tres parámetros
 La librería que se usa es [memcached npm](https://www.npmjs.com/package/memcached), pueden agregarse más funciones conforme vayan apareciendo más casos.
 
 **Estándar y nomenclatura**
+
 Las claves tienen que ser únicas ya que si se usa una igual el valor será sobre-escrito, para ello se usará la siguiente nomenclatura.
 
 `colegio.id_usuario.tipo_usuario.clave`
