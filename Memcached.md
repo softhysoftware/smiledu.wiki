@@ -33,6 +33,27 @@ La idea es verificar primero si la clave existe usando `__get`, si no existe se 
 La función `__get` pide solo un parámetro (clave).
 
 La función `__set` pide tres parámetros
-* **clave:** Llave única con la que se guardará un valor, si se usa la misma reemplazará un valor previamente guardado.
+* **clave:** Llave única con la que se guardará un valor, si se usa la misma reemplazará un valor previamente guardado. (Límite 256 caracteres).
 * **clave:** Valora guardar (1MB límite)
 * **tiempo:** Duración en segundos que se mantiene vivo el valor guardado.
+
+La librería que se usa es [memcached npm](https://www.npmjs.com/package/memcached), pueden agregarse más funciones conforme vayan apareciendo más casos.
+
+**Estándar y nomenclatura**
+Las claves tienen que ser únicas ya que si se usa una igual el valor será sobre-escrito, para ello se usará la siguiente nomenclatura.
+
+`colegio.id_usuario.tipo_usuario.clave`
+
+Ejemplo de uso:
+
+```javascript
+if(!process.env.IS_OFFLINE) {//Solo aplica el uso en remota
+    let mem = require('../modulos/utils/utiles/c_memcached');
+    let clave = global.__DATABASE__+'.'+id_usuario+'.'+tipo_usuario+'.'+'PERMISOS';
+    let permisos = await mem.__get(clave);
+    if(!permisos) {
+        let perms = await traerDatadeBaseDatos();
+        await mem.__set(clave, perms, 3600);//3600 segundos es 1 hora (solo un ejemplo)
+    }
+}
+```
