@@ -6,9 +6,9 @@ Para conectarse a los recursos de amazon por línea de comandos se tiene que ins
 
 Abrir la línea de comandos o bash en la ruta `client/dist` luego ejecutar el siguiente comando:
 
-**Prod:** `aws s3 cp . s3://smiledu.temp.prod -- recursive`
+**Prod:** `aws s3 cp . s3://smiledu.temp.prod --recursive`
 
-**Test:** `aws s3 cp . s3://smiledu.temp.test -- recursive`
+**Test:** `aws s3 cp . s3://smiledu.temp.test --recursive`
 
 Antes borrar todos los archivos: `aws s3 rm --recursive s3://nombreDelBucket`
 
