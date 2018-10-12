@@ -19,3 +19,8 @@ Una vez que haya terminado de subir los archivos se copiará del bucket temp al 
 **Prod:** `aws s3 sync s3://smiledu.temp.prod s3://prod.smiledu.com`
 
 **Test:** `aws s3 sync s3://smiledu.temp.test s3://smiledunew.smiledu.pe`
+
+## Links de utilidad
+
+* https://aws.amazon.com/es/cli/
+* https://aws.amazon.com/es/premiumsupport/knowledge-center/move-objects-s3-bucket/
