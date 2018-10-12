@@ -10,6 +10,8 @@ Abrir la línea de comandos o bash en la ruta `client/dist` luego ejecutar el si
 
 **Test:** `aws s3 cp . s3://smiledu.temp.test -- recursive`
 
+Antes borrar todos los archivos: `aws s3 rm --recursive s3://nombreDelBucket`
+
 El puntito indica que subirá todos los archivos del directorio donde se encuentran en el cmd.
 
 ## Mover archivos de un bucket a otro
@@ -19,6 +21,13 @@ Una vez que haya terminado de subir los archivos se copiará del bucket temp al 
 **Prod:** `aws s3 sync s3://smiledu.temp.prod s3://prod.smiledu.com`
 
 **Test:** `aws s3 sync s3://smiledu.temp.test s3://smiledunew.smiledu.pe`
+
+Antes borrar todos los archivos: `aws s3 rm --recursive s3://nombreDelBucket`
+
+## Comandos útiles
+
+* Listar archivos de un bucket: `aws s3 ls s3://nombreDelBucket`
+* Borrar todos los archivos: `aws s3 rm --recursive s3://nombreDelBucket`
 
 ## Links de utilidad
 
