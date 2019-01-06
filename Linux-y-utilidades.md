@@ -15,6 +15,7 @@
 * Conocer la ruta de un objeto: `whereis nombre_objeto`
 * Buscar un archivo: `find . -type d | grep DIRNAME`
 * Zipear archivos: `zip -r compressed_filename.zip foldername` * si quieres todos los archivos
+* https://askubuntu.com/questions/660846/how-to-zip-and-unzip-a-directory-and-its-files-in-linux
 
 ## GIT :
 ### Configuración
