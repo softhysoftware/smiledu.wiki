@@ -1,3 +1,13 @@
+Para guardar las credenciales en el storage de la pc
+
+`git config --global credential.helper store`
+
+Si nos preocupa que la contraseña quede guardada en el disco duro, podemos utilizar un asistente de credenciales “cache”. En este caso, la contraseña queda guardada en memoria, durante un tiempo limitado que se puede configurar (por defecto, 15 minutos). Por ejemplo, para utilizar este asistente, con una duración de una hora:
+
+`git config --global credential.helper 'cache --timeout=3600'`
+
+--------------------------------------------------------------------------------------------------------------------------
+
 Para trasladarse a otra rama que no ha sido creada en su local 
 
 `git branch -t nombre_rama_local origin/nombre_rama_remota`
