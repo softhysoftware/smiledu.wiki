@@ -23,7 +23,7 @@ Este formato funcionara tanto en Google como Firefox y Safari.
 
 ## Fuentes:
 
-- (invalid-date-in-safari)[https://stackoverflow.com/questions/4310953/invalid-date-in-safari]
-- (ECMA Oficial Page)[http://www.ecma-international.org/publications/standards/Ecma-262.htm]
-- (returning NaN or invalid date in Safari)[http://biostall.com/javascript-new-date-returning-nan-in-ie-or-invalid-date-in-safari/]
+- [invalid-date-in-safari](https://stackoverflow.com/questions/4310953/invalid-date-in-safari)
+- [ECMA Oficial Page](http://www.ecma-international.org/publications/standards/Ecma-262.htm)
+- [returning NaN or invalid date in Safari](http://biostall.com/javascript-new-date-returning-nan-in-ie-or-invalid-date-in-safari/)
 
