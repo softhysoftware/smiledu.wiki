@@ -33,9 +33,11 @@ Para ocultar cambios de nuestra rama y pasarnos otra para hacer cambios urgentes
 --------------------------------------------------------------------------------------------------------------------------
 
 Para aplicar commits de una rama en master u otra rama 
+
 `git cherry-pick [id_commit]`
 
 ejemplo 
+
 `git cherry-pick 0244a2f19abf4a38ac77b6c376512c0e0a86d9d4`
 
 Para ver la lista de los commit utilizamos 
