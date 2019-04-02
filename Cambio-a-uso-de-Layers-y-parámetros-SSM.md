@@ -123,6 +123,7 @@ await connectBD(dominio, context.functionName);
 ```
 
 * **2.3 Borrar variables**
+
 Si al final de sus index.js tienen el siguiente bloque, borrarlo:
 
 ```javascript
