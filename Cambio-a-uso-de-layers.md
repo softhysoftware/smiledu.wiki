@@ -17,12 +17,23 @@ Agregar lo siguiente dentro de provider:
 environment: ${self:custom.settings}
 ```
 
+* **1.2 Excluir el node_modules**
 
-* **1.2 Funciones routes**
+Agregar lo siguiente en la raiz:
 
-* **1.3 Funciones independientes**
+```yaml
+package:
+  exclude:
+    - 'node_modules/**'
+```
 
-* **1.4 Excluir el node_modules**
+* **1.3 Funciones routes**
+
+
+
+* **1.4 Funciones independientes**
+
+
 
 ## 2. index.js
 
