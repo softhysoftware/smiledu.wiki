@@ -29,11 +29,27 @@ package:
 
 * **1.3 Funciones routes**
 
-
+```yaml
+  getBasicValues:
+    handler: index.handler
+    events:
+      - http:
+          path: /api/general/getBasicValues/
+          method: get
+          cors : true
+    layers:
+      - ${cf:layers-dev.DependenciasLayerxport}
+```
 
 * **1.4 Funciones independientes**
 
-
+```yaml
+sendEmail:
+    handler: index.sendEmail
+    timeout: 30
+    layers:
+      - ${cf:layers-dev.DependenciasLayerxport}
+```
 
 ## 2. index.js
 
