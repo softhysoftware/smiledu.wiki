@@ -97,7 +97,23 @@ function connectBD(__dominio, __functionName) {
 
 * **2.2 ConnectBD() y await**
 
+Si invocan a la función `connectBD()` ahora ponerle el await adelante:
+
+```javascript
+await connectBD(dominio, context.functionName);
+```
+
 * **2.3 Borrar variables**
+Si al final de sus index.js tienen el siguiente bloque, borrarlo:
+
+```javascript
+if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
+    process.env.USUARIO_BD = event.stageVariables.USUARIO_BD;
+    process.env.BD_PASS = event.stageVariables.BD_PASS;
+    process.env.HOST_BD = event.stageVariables.HOST_BD;
+    process.env.PORT_BD = event.stageVariables.PORT_BD;
+}
+```
 
 ## 3. AWS console
 
