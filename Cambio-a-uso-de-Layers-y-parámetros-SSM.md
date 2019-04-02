@@ -21,7 +21,7 @@ settings:
     PORT_BD   : ${ssm:PORT_BD}
     BASE_PATH: ${self:custom.customDomain.basePath}
 ```
-![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img22.JPG)
 
 Agregar lo siguiente dentro de provider:
 
