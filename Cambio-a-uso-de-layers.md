@@ -1,5 +1,6 @@
-## 1. Serverless.yml
+El objetivo de usar layers es tener las dependencias npm en un solo lugar y que las funciones lambda reutilicen el layer, de esa manera no tener los lambdas en cada función, lo que hacía a la plataforma muy pesada.
 
+## 1. Serverless.yml
 
 * **1.1 Settings y environment**
 
@@ -122,11 +123,17 @@ if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
 ## 3. AWS console
 
 * **3.1 IAM**
+
 Agregar el siguiente permiso (policy) **AmazonSSMFullAccess** a su microservicio
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img20.JPG)
 
 * **3.2 API Gateway**
+
 Borrar los stage variables
 
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img21.JPG)
+
+## 4. Deploy
+
+Al deployar verán que el tamaño del zip pesa 1.25Mbs aproximadamente.
