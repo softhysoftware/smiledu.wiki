@@ -55,6 +55,46 @@ sendEmail:
 
 * **2.1 ConnectBD()**
 
+Si tuvieran la funcion `connectBD()` en sus index.js, modificarlo con lo siguiente:
+```javascript
+function connectBD(__dominio, __functionName) {
+    return new Promise( async (resolve, reject) => {
+        let bd_user, bd_host, bd_port, bd_pass;
+        if (isOffline) {
+            let bd = require('./database.json');
+            bd_user = bd.user;
+            bd_host = bd.host;
+            bd_port = bd.port;
+            bd_pass = bd.pass;
+        } else {
+            bd_user = process.env.USUARIO_BD || await global.getParam('USUARIO_BD');
+            bd_pass = process.env.BD_PASS    || await global.getParam('BD_PASS');
+            bd_host = process.env.HOST_BD    || await global.getParam('HOST_BD');
+            bd_port = process.env.PORT_BD    || await global.getParam('PORT_BD');
+        }
+        if (!global.pgpromise) {
+            global.pgpromise = require("pg-promise")({
+                noWarnings: false
+            });
+        }
+        if (__dominio != global.__DB_TEST) {
+            global.__STAGE = global.__STAGE_PROD;
+        }
+        global.__MARCA_LOG__ = `(${__dominio}) (${global.__STAGE}) (${__functionName})`;
+        let __conexion = 'postgres://' + bd_user + ':' + bd_pass + '@' + bd_host + ':' + bd_port + '/' + __dominio;
+        if (global.dbp) {
+            let connString = global.dbp.$pool.options.connectionString;
+            if (!connString.includes(__dominio) || global.dbp.$pool.ending) {
+                global.dbp = global.pgpromise(__conexion);
+            }
+        } else {
+            global.dbp = global.pgpromise(__conexion);
+        }
+        return resolve(true);
+    });
+}
+```
+
 * **2.2 ConnectBD() y await**
 
 * **2.3 Borrar variables**
