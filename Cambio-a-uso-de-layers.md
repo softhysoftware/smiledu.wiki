@@ -12,6 +12,8 @@ settings:
     HOST_BD   : ${ssm:HOST_BD}
     PORT_BD   : ${ssm:PORT_BD}
 ```
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
+
 Agregar lo siguiente dentro de provider:
 ```yaml
 environment: ${self:custom.settings}
