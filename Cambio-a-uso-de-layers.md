@@ -18,6 +18,7 @@ Agregar lo siguiente dentro de provider:
 ```yaml
 environment: ${self:custom.settings}
 ```
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img18.JPG)
 
 * **1.2 Excluir el node_modules**
 
@@ -28,6 +29,7 @@ package:
   exclude:
     - 'node_modules/**'
 ```
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img19.JPG)
 
 * **1.3 Funciones routes**
 
@@ -43,7 +45,7 @@ package:
       - ${cf:layers-dev.DependenciasLayerxport}
 ```
 
-* **1.4 Funciones independientes**
+* **1.4 Funciones independientes (que no se invocan por api gateway sino por crons o invokeLambda)**
 
 ```yaml
 sendEmail:
@@ -122,6 +124,9 @@ if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
 * **3.1 IAM**
 Agregar el siguiente permiso (policy) **AmazonSSMFullAccess** a su microservicio
 
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img20.JPG)
 
 * **3.2 API Gateway**
 Borrar los stage variables
+
+![](https://github.com/softhysoftware/smiledu/blob/master/img/img21.JPG)
