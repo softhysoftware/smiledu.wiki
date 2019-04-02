@@ -49,7 +49,7 @@ Esta es la estructura que deben tener las funciones que son llamadas por api gat
 
 ```yaml
   getBasicValues:
-    handler: index.handler
+    handler: index_${self:custom.customDomain.basePath}.handler
     events:
       - http:
           path: /api/general/getBasicValues/
