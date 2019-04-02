@@ -8,7 +8,9 @@ Como requisito es tener serverless 1.34+, para actualizar, desinstalen y vuelvan
 * **1.1 Settings y environment**
 
 Agregar lo siguiente dentro del objeto custom:
- - En Amazon hay un servicio que guarda variables que estan disponibles en todo lugar, llamado AWS Systems Manager Parameter Store (SSM). Desde aquí las llamamos, ya han sido creadas asi que solo hay que traer sus valores.
+
+En Amazon hay un servicio que guarda variables que estan disponibles en todo lugar, llamado AWS Systems Manager Parameter Store (SSM). Desde aquí las llamamos, ya han sido creadas asi que solo hay que traer sus valores.
+
 ```yaml
 settings:
     USUARIO_BD: ${ssm:USUARIO_BD}
@@ -19,7 +21,9 @@ settings:
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
 
 Agregar lo siguiente dentro de provider:
-- Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
+
+Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
+
 ```yaml
 environment: ${self:custom.settings}
 ```
@@ -28,7 +32,7 @@ environment: ${self:custom.settings}
 * **1.2 Excluir el node_modules**
 
 Agregar lo siguiente en la raiz:
-- Con esto ya al hacer deploy ya no se subirán todos los node_modules pero si los mantendremos en nuestras locales para que todo sigan funcionando.
+Con esto ya al hacer deploy ya no se subirán todos los node_modules pero si los mantendremos en nuestras locales para que todo sigan funcionando.
 
 ```yaml
 package:
@@ -38,7 +42,8 @@ package:
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img19.JPG)
 
 * **1.3 Funciones routes**
-- Esta es la estructura que deben tener las funciones que son llamadas por api gateway
+Esta es la estructura que deben tener las funciones que son llamadas por api gateway.
+
 ```yaml
   getBasicValues:
     handler: index.handler
@@ -52,7 +57,7 @@ package:
 ```
 
 * **1.4 Funciones independientes (que no se invocan por api gateway sino por crons o invokeLambda)**
-- Estas funciones no tienen disponibles las variables de SSM, es por ello que en la sección 2 haremos un workaround, pero los layers si se necesitan tener linkeados.
+Estas funciones no tienen disponibles las variables de SSM, es por ello que en la sección 2 haremos un workaround, pero los layers si se necesitan tener linkeados.
 
 ```yaml
 sendEmail:
