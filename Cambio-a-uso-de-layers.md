@@ -118,5 +118,8 @@ if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
 ## 3. AWS console
 
 * **3.1 IAM**
+Agregar el siguiente permiso (policy) **AmazonSSMFullAccess** a su microservicio
+
 
 * **3.2 API Gateway**
+Borrar los stage variables
