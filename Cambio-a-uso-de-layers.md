@@ -160,7 +160,7 @@ Al deployar verán que el tamaño del zip pesa 1.25Mbs aproximadamente.
 
 - Leer más sobre layers y SSM.
 
-- https://medium.com/nordcloud-engineering/ssm-parameter-store-for-keeping-secrets-in-a-structured-way-53a25d48166a
-- https://www.youtube.com/watch?v=aKD9Vftr6i4
-- https://www.youtube.com/watch?v=QHbrEP1oN_I&t=316s
-- https://serverless.com/blog/publish-aws-lambda-layers-serverless-framework/
+   https://medium.com/nordcloud-engineering/ssm-parameter-store-for-keeping-secrets-in-a-structured-way-53a25d48166a
+   https://www.youtube.com/watch?v=aKD9Vftr6i4
+   https://www.youtube.com/watch?v=QHbrEP1oN_I&t=316s
+   https://serverless.com/blog/publish-aws-lambda-layers-serverless-framework/
