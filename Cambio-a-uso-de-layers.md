@@ -19,7 +19,7 @@ settings:
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
 
 Agregar lo siguiente dentro de provider:
-Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
+- Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
 ```yaml
 environment: ${self:custom.settings}
 ```
@@ -38,7 +38,7 @@ package:
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img19.JPG)
 
 * **1.3 Funciones routes**
-
+- Esta es la estructura que deben tener las funciones que son llamadas por api gateway
 ```yaml
   getBasicValues:
     handler: index.handler
@@ -52,6 +52,7 @@ package:
 ```
 
 * **1.4 Funciones independientes (que no se invocan por api gateway sino por crons o invokeLambda)**
+- Estas funciones no tienen disponibles las variables de SSM, es por ello que en la sección 2 haremos un workaround, pero los layers si se necesitan tener linkeados.
 
 ```yaml
 sendEmail:
@@ -66,6 +67,9 @@ sendEmail:
 * **2.1 ConnectBD()**
 
 Si tuvieran la funcion `connectBD()` en sus index.js, modificarlo con lo siguiente:
+
+Estas funciones no pueden acceder a las variables SSM tan facilmente, es por ello que hacemos este workaround para traer los datos y usamos `global.getParam`.
+
 ```javascript
 function connectBD(__dominio, __functionName) {
     return new Promise( async (resolve, reject) => {
