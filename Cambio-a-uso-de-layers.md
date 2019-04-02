@@ -12,6 +12,11 @@ settings:
     HOST_BD   : ${ssm:HOST_BD}
     PORT_BD   : ${ssm:PORT_BD}
 ```
+Agregar lo siguiente dentro de provider:
+```yaml
+environment: ${self:custom.settings}
+```
+
 
 * **1.2 Funciones routes**
 
