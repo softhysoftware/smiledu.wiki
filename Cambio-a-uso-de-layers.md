@@ -1,6 +1,6 @@
 El objetivo de usar layers es tener las dependencias npm en un solo lugar y que las funciones lambda reutilicen el layer, de esa manera no tener el node_modules repetido y pesado en cada función, lo que hacía a la plataforma muy pesada.
 
-*Como requisito:* Tener serverless 1.34+; para actualizar, desinstalen y vuelvan a instalar el serverless de manera global -g
+**Como requisito:** Tener serverless 1.34+; para actualizar, desinstalen y vuelvan a instalar el serverless de manera global -g
 
 
 ## 1. Serverless.yml
@@ -154,11 +154,11 @@ Al deployar verán que el tamaño del zip pesa 1.25Mbs aproximadamente.
 
 ## 5. Recomendaciones
 
-Si se agrega una nueva dependencia (npm) se tendrá que agregar al proyecto Dependencias que subiré a codecommit y luego desplegar el microservicio donde se use esa nueva dependencia, los demás micros o funciones que no la utilicen no será necesario redeployar.
+- Si se agrega una nueva dependencia (npm) se tendrá que agregar al proyecto Dependencias que subiré a codecommit y luego desplegar el microservicio donde se use esa nueva dependencia, los demás micros o funciones que no la utilicen no será necesario redeployar.
 
-No acostumbrarse a manipular código en caliente, ayuda para emergencias y tests rápidos, pero no olvidar siempre actualizar sus locales y subirlas al git.
+- No acostumbrarse a manipular código en caliente, ayuda para emergencias y tests rápidos, pero no olvidar siempre actualizar sus locales y subirlas al git.
 
-Leer más sobre layers y SSM.
+- Leer más sobre layers y SSM.
 
 - https://medium.com/nordcloud-engineering/ssm-parameter-store-for-keeping-secrets-in-a-structured-way-53a25d48166a
 - https://www.youtube.com/watch?v=aKD9Vftr6i4
