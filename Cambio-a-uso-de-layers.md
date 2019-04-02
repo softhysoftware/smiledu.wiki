@@ -1,9 +1,24 @@
 ## 1. Serverless.yml
 
-***
 
-* **1. (ROJO)** 
+* **1.1 Settings y environment**
+
+* **1.2 Funciones routes**
+
+* **1.3 Funciones independientes**
+
+* **1.4 Excluir el node_modules**
 
 ## 2. index.js
 
+* **2.1 ConnectBD()**
+
+* **2.2 ConnectBD() y await**
+
+* **2.3 Borrar variables**
+
 ## 3. AWS console
+
+* **3.1 IAM**
+
+* **3.2 API Gateway**
