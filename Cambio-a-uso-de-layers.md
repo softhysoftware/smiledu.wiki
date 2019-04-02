@@ -3,6 +3,16 @@
 
 * **1.1 Settings y environment**
 
+Agregar lo siguiente dentro del objeto custom:
+
+```yaml
+settings:
+    USUARIO_BD: ${ssm:USUARIO_BD}
+    BD_PASS   : ${ssm:BD_PASS}
+    HOST_BD   : ${ssm:HOST_BD}
+    PORT_BD   : ${ssm:PORT_BD}
+```
+
 * **1.2 Funciones routes**
 
 * **1.3 Funciones independientes**
