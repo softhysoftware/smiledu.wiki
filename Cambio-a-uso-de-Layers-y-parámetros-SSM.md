@@ -11,12 +11,15 @@ Agregar lo siguiente dentro del objeto custom:
 
 En Amazon hay un servicio que guarda variables que estan disponibles en todo lugar, llamado AWS Systems Manager Parameter Store (SSM). Desde aquí las llamamos, ya han sido creadas asi que solo hay que traer sus valores.
 
+Mover el BASE_PATH de environment a settings
+
 ```yaml
 settings:
     USUARIO_BD: ${ssm:USUARIO_BD}
     BD_PASS   : ${ssm:BD_PASS}
     HOST_BD   : ${ssm:HOST_BD}
     PORT_BD   : ${ssm:PORT_BD}
+    BASE_PATH: ${self:custom.customDomain.basePath}
 ```
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
 
