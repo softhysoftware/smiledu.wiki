@@ -1,11 +1,14 @@
-El objetivo de usar layers es tener las dependencias npm en un solo lugar y que las funciones lambda reutilicen el layer, de esa manera no tener los lambdas en cada función, lo que hacía a la plataforma muy pesada.
+El objetivo de usar layers es tener las dependencias npm en un solo lugar y que las funciones lambda reutilicen el layer, de esa manera no tener el node_modules repetido y pesado en cada función, lo que hacía a la plataforma muy pesada.
+
+Como requisito es tener serverless 1.34+, para actualizar, desinstalen y vuelvan a instalar el serverless de manera global -g
+
 
 ## 1. Serverless.yml
 
 * **1.1 Settings y environment**
 
 Agregar lo siguiente dentro del objeto custom:
-
+ - En Amazon hay un servicio que guarda variables que estan disponibles en todo lugar, llamado AWS Systems Manager Parameter Store (SSM). Desde aquí las llamamos, ya han sido creadas asi que solo hay que traer sus valores.
 ```yaml
 settings:
     USUARIO_BD: ${ssm:USUARIO_BD}
@@ -16,6 +19,7 @@ settings:
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img17.JPG)
 
 Agregar lo siguiente dentro de provider:
+Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
 ```yaml
 environment: ${self:custom.settings}
 ```
@@ -24,6 +28,7 @@ environment: ${self:custom.settings}
 * **1.2 Excluir el node_modules**
 
 Agregar lo siguiente en la raiz:
+- Con esto ya al hacer deploy ya no se subirán todos los node_modules pero si los mantendremos en nuestras locales para que todo sigan funcionando.
 
 ```yaml
 package:
