@@ -5,34 +5,7 @@ El objetivo de usar layers es tener las dependencias npm en un solo lugar y que 
 
 ## 1. Serverless.yml
 
-* **1.1 Settings y environment**
-
-Agregar lo siguiente dentro del objeto custom:
-
-En Amazon hay un servicio que guarda variables que estan disponibles en todo lugar, llamado AWS Systems Manager Parameter Store (SSM). Desde aquí las llamamos, ya han sido creadas asi que solo hay que traer sus valores.
-
-Mover el BASE_PATH de environment a settings
-
-```yaml
-settings:
-    USUARIO_BD: ${ssm:USUARIO_BD}
-    BD_PASS   : ${ssm:BD_PASS}
-    HOST_BD   : ${ssm:HOST_BD}
-    PORT_BD   : ${ssm:PORT_BD}
-    BASE_PATH: ${self:custom.customDomain.basePath}
-```
-![](https://github.com/softhysoftware/smiledu/blob/master/img/img22.JPG)
-
-Agregar lo siguiente dentro de provider:
-
-Estos valores se pondrán como variables de enterno estan disponibles en toda la plataforma.
-
-```yaml
-environment: ${self:custom.settings}
-```
-![](https://github.com/softhysoftware/smiledu/blob/master/img/img18.JPG)
-
-* **1.2 Excluir el node_modules**
+* **1.1 Excluir el node_modules**
 
 Agregar lo siguiente en la raiz:
 Con esto ya al hacer deploy ya no se subirán todos los node_modules pero si los mantendremos en nuestras locales para que todo sigan funcionando.
@@ -44,7 +17,7 @@ package:
 ```
 ![](https://github.com/softhysoftware/smiledu/blob/master/img/img19.JPG)
 
-* **1.3 Funciones routes**
+* **1.2 Funciones routes**
 Esta es la estructura que deben tener las funciones que son llamadas por api gateway.
 
 ```yaml
@@ -59,7 +32,7 @@ Esta es la estructura que deben tener las funciones que son llamadas por api gat
       - ${cf:layers-dev.DependenciasLayerxport}
 ```
 
-* **1.4 Funciones independientes (que no se invocan por api gateway sino por crons o invokeLambda)**
+* **1.3 Funciones independientes (que no se invocan por api gateway sino por crons o invokeLambda)**
 Estas funciones no tienen disponibles las variables de SSM, es por ello que en la sección 2 haremos un workaround, pero los layers si se necesitan tener linkeados.
 
 ```yaml
@@ -123,7 +96,7 @@ await connectBD(dominio, context.functionName);
 
 * **2.3 Borrar variables**
 
-Si al final de sus index.js tienen el siguiente bloque, borrarlo:
+Si al final de sus index.js tienen el siguiente bloque debe reemplazarse:
 
 ```javascript
 if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
@@ -131,6 +104,50 @@ if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
     process.env.BD_PASS = event.stageVariables.BD_PASS;
     process.env.HOST_BD = event.stageVariables.HOST_BD;
     process.env.PORT_BD = event.stageVariables.PORT_BD;
+}
+```
+por
+```javascript
+if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
+    await global.initDatabaseCredentials();
+}
+```
+* **2.4 Inicializador de variables **
+```javascript
+global.initDatabaseCredentials = () => {
+    return new Promise((resolve, reject) => {
+        let AWS = require('aws-sdk');
+        let ssm = new AWS.SSM();
+        let params = {
+            Names: [
+              'USUARIO_BD',
+              'BD_PASS',
+              'HOST_BD',
+              'PORT_BD'
+            ]
+        };
+        ssm.getParameters(params, function(err, data) {
+            if (err) return reject(err);
+            else {
+                let params = data.Parameters;
+                for(let i of params) {
+                    if(i.Name == 'BD_PASS') {
+                        process.env.BD_PASS = i.Value;continue;
+                    }
+                    if(i.Name == 'HOST_BD') {
+                        process.env.HOST_BD = i.Value;continue;
+                    }
+                    if(i.Name == 'PORT_BD') {
+                        process.env.PORT_BD = i.Value;continue;
+                    }
+                    if(i.Name == 'USUARIO_BD') {
+                        process.env.USUARIO_BD = i.Value;continue;
+                    }
+                }
+                return resolve(true);
+            }
+        });
+    });
 }
 ```
 
