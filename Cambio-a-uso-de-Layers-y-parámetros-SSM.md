@@ -81,18 +81,14 @@ Estas funciones no pueden acceder a las variables SSM tan facilmente, es por ell
 ```javascript
 function connectBD(__dominio, __functionName) {
     return new Promise( async (resolve, reject) => {
-        let bd_user, bd_host, bd_port, bd_pass;
         if (isOffline) {
             let bd = require('./database.json');
-            bd_user = bd.user;
-            bd_host = bd.host;
-            bd_port = bd.port;
-            bd_pass = bd.pass;
+            process.env.USUARIO_BD = bd.user;
+            process.env.HOST_BD    = bd.host;
+            process.env.PORT_BD    = bd.port;
+            process.env.BD_PASS    = bd.pass;
         } else {
-            bd_user = process.env.USUARIO_BD || await global.getParam('USUARIO_BD');
-            bd_pass = process.env.BD_PASS    || await global.getParam('BD_PASS');
-            bd_host = process.env.HOST_BD    || await global.getParam('HOST_BD');
-            bd_port = process.env.PORT_BD    || await global.getParam('PORT_BD');
+            await global.initDatabaseCredentials();
         }
         if (!global.pgpromise) {
             global.pgpromise = require("pg-promise")({
@@ -103,7 +99,7 @@ function connectBD(__dominio, __functionName) {
             global.__STAGE = global.__STAGE_PROD;
         }
         global.__MARCA_LOG__ = `(${__dominio}) (${global.__STAGE}) (${__functionName})`;
-        let __conexion = 'postgres://' + bd_user + ':' + bd_pass + '@' + bd_host + ':' + bd_port + '/' + __dominio;
+        let __conexion = `postgres://${process.env.USUARIO_BD}:${process.env.BD_PASS}@${process.env.HOST_BD}:${process.env.PORT_BD}/${__dominio}`; 
         if (global.dbp) {
             let connString = global.dbp.$pool.options.connectionString;
             if (!connString.includes(__dominio) || global.dbp.$pool.ending) {
