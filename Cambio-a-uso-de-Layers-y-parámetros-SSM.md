@@ -112,7 +112,7 @@ if (!isOffline && request.socket.remoteAddress) {//en REMOTA y API Gateway
     await global.initDatabaseCredentials();
 }
 ```
-* **2.4 Inicializador de variables **
+* **2.4 Inicializador de variables**
 ```javascript
 global.initDatabaseCredentials = () => {
     return new Promise((resolve, reject) => {
