@@ -3,9 +3,9 @@
 
 ```
 npm install -g serverless
+```
 
 **Nota:** Si les sale el error sls command not found consideren agregar a sus variables de entorno la siguiente ruta: `C:\Users\tu_usuario\AppData\Roaming\npm`
-```
 
 Esto les creará los archivos sls, sls.cmd, serverless, serverless.cmd en esta ruta C:\Users\miusuario\AppData\Roaming\npm
 
