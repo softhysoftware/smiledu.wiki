@@ -43,3 +43,8 @@ ejemplo
 Para ver la lista de los commit utilizamos 
 
 `git log --pretty=oneline`
+
+--------------------------------------------------------------------------------------------------------------------------
+
+Para guardar las credenciales
+echo "https://${username}:${password_or_access_token}@github.com" > ~/.git-credentials
