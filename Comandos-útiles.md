@@ -61,4 +61,4 @@
 
 * Sacar un backup de BD
 
-    `pg_dump -F c -b -v --dbname=postgres://usuario_de_bd:password_bd@localhost:5432/mibasededatos > mibackup.backup`
+`pg_dump -F c -b -v --dbname=postgres://usuario_de_bd:password_bd@localhost:5432/mibasededatos > mibackup.backup`
