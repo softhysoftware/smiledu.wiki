@@ -45,3 +45,8 @@
 * subir los archivos repo remoto `git push origin master(branch)`
 * Para absorber una rama de otra Merge: `git merge test(branch)`
 * Listar branch actuales de remote: `git ls-remote --heads origin`
+
+### Base de datos
+* Conectarse por CLI
+   Agregar Postgres/bin a las variables de entorno
+   `PGPASSWORD=postgres psql -h localhost -p 5432 -U usuariobd mibasededatos`
