@@ -47,7 +47,8 @@
 * Listar branch actuales de remote: `git ls-remote --heads origin`
 
 ### Base de datos
-* Conectarse por CLI
+* Conectarse por CLI:
+
    Agregar Postgres/bin a las variables de entorno
 
    Para salir poner \q
