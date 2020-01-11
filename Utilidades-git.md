@@ -48,3 +48,41 @@ Para ver la lista de los commit utilizamos
 
 Para guardar las credenciales
 echo "https://${username}:${password_or_access_token}@github.com" > ~/.git-credentials
+
+
+
+
+
+
+------------------------------------------------------------------------------------------
+### Comandos extras utiles
+
+Para ver el arbol de ramas 
+
+git log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%C(bold blue) <%an> %Creset' --abbrev-commit 
+
+ver todas las ramas entre locales y remotas
+git branch -a 
+
+Traer todas las ramas desde remoto para tener la lista de ramas actualizada
+git fetch origin 
+
+garbage collector es para limpiar los repositorios locales que tenemos instanciados. En caso de que un commit que tengamos haga conflicto que no podamos arreglar de manera normal porque no es un error de diff sino de versiones redundantes
+git gc
+
+para eliminar una rama de las remotas  <remote_name> vendria a ser origin para la mayoria de los casos
+git push <remote_name> --delete <branch_name> 
+
+para eliminar una rama local
+git branch -d cris_anu_doc
+
+para eliminar una rama local de manera forzada
+git branch -D cris_anu_doc
+
+
+
+
+
+
+
+
