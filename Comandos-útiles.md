@@ -47,10 +47,18 @@
 * Listar branch actuales de remote: `git ls-remote --heads origin`
 
 ### Base de datos
-* Conectarse por CLI:
 
-   Agregar Postgres/bin a las variables de entorno
+    Agregar Postgres/bin a las variables de entorno
+
+* Conectarse por CLI:
 
    Para salir poner \q
 
-   `PGPASSWORD=postgres psql -h localhost -p 5432 -U usuariobd mibasededatos`
+   `PGPASSWORD=postgres psql -h localhost -p 5432 -U usuario_de_bd mibasededatos`
+
+* Restaurar una backup a una BD
+    `pg_restore -h localhost -p 5432 -d base_de_datos --no-owner -U usuario_de_bd ./mibackup.backup`
+
+* Sacar un backup de BD
+
+    `pg_dump -F c -b -v --dbname=postgres://usuario_de_bd:password_bd@localhost:5432/mibasededatos > mibackup.backup`
