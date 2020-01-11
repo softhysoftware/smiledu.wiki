@@ -52,12 +52,15 @@
 
 * Conectarse por CLI:
 
-   Para salir poner \q
+   Para salir poner `\q`
 
-   `PGPASSWORD=postgres psql -h localhost -p 5432 -U usuario_de_bd mibasededatos`
+```PGPASSWORD=postgres psql -h localhost -p 5432 -U usuario_de_bd mibasededatos
+```
 
 * Restaurar una backup a una BD
-    `pg_restore -h localhost -p 5432 -d base_de_datos --no-owner -U usuario_de_bd ./mibackup.backup`
+
+```pg_restore -h localhost -p 5432 -d base_de_datos --no-owner -U usuario_de_bd ./mibackup.backup
+```
 
 * Sacar un backup de BD
 
