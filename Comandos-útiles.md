@@ -49,6 +49,7 @@
 ### Base de datos
 * Conectarse por CLI
    Agregar Postgres/bin a las variables de entorno
+
    Para salir poner \q
 
    `PGPASSWORD=postgres psql -h localhost -p 5432 -U usuariobd mibasededatos`
