@@ -79,6 +79,19 @@ para eliminar una rama local
 para eliminar una rama local de manera forzada
 `git branch -D cris_anu_doc`
 
+Cuando se hagan subidas a master vamos a empezar a marcar los versionamientos importantes con tags
+
+Para agregar un tag
+`git tag -a v1.0.0 (por ejemplo)` 
+
+Para ver los tags disponibles para no repetir la version
+`git tag`
+
+Para pushear los tags en remoto
+`git push origin --tags`
+
+
+
 
 
 
