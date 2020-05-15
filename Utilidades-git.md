@@ -90,6 +90,17 @@ Para ver los tags disponibles para no repetir la version
 Para pushear los tags en remoto
 `git push origin --tags`
 
+## Nuevas utilidades 
+
+si quieres borrar muchas ramas puedes usar esto
+`git branch -r | grep cesar_* | grep -v cesar_union | sed '/origin/ s/origin\///g' | xargs -I {} git push origin :{}`
+
+lo que hace es lo siguiente:
+1. trae todas las ramas en remota
+2. filtro todas las coincidencias que tengan "cesar_"
+3. quito una rama es especifico porque no quiero borrar todas sus ramas solo las que no usa
+4. tengo que quitarle el prefijo 'origin/' porque siempre desde remota me trae esto
+5. con xargs hace un pipe de ejecucion para que cada resultado sea analizado asi que solo repetire que la rama que traiga sea pusheada asi git push origin :<rama> porque asi se borran en remota
 
 
 
